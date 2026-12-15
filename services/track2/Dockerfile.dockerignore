@@ -1,0 +1,6 @@
+**
+!services/
+!services/track2/
+!services/track2/requirements.txt
+!services/track2/day28/
+!services/track2/day28/*.py
