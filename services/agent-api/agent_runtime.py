@@ -78,9 +78,9 @@ class _AskResearchAgentInput(BaseModel):
 
 TOOL_SCHEMAS: dict[str, tuple[type[BaseModel], str]] = {
     "describe_dataset": (_DescribeDatasetInput, "Mô tả schema các dataset trong hệ thống."),
-    "read_crm": (_ReadCrmInput, "Đọc thông tin khách hàng từ CRM (crm.accounts)."),
+    "read_crm": (_ReadCrmInput, "Đọc thông tin hồ sơ và hạn mức tín dụng hiện tại của khách hàng từ CRM gốc (crm.accounts). Dùng công cụ này khi hỏi hạn mức/thông tin khách hàng."),
     "read_erp": (_ReadErpInput, "Đọc đơn hàng (orders) hoặc yêu cầu hạn mức (credit_requests) từ ERP. Chỉ analyst/admin."),
-    "query_gold": (_QueryGoldInput, "Truy vấn bảng Gold (account_facts hoặc region_summary), luôn trả kèm gold_version."),
+    "query_gold": (_QueryGoldInput, "Truy vấn bảng Gold (account_facts hoặc region_summary), luôn trả kèm gold_version. Khi người dùng hỏi về phiên bản Gold hoặc nguồn gốc dữ liệu, PHẢI gọi thêm get_lineage."),
     "get_lineage": (_GetLineageInput, "Xem lịch sử OpenLineage và phiên bản Gold đã công bố."),
     "search_documents": (_SearchDocumentsInput, "Tìm kiếm tài liệu chính sách nội bộ theo ngữ nghĩa (đã lọc theo vai trò)."),
     "get_document": (_GetDocumentInput, "Đọc toàn văn một tài liệu chính sách theo doc_id."),
@@ -364,6 +364,17 @@ class AgentRuntime:
             result = executor.invoke(payload, config=config)
 
             interrupts = result.get("__interrupt__") if isinstance(result, dict) else None
+            state = None
+            if not interrupts:
+                try:
+                    state = executor.get_state(config)
+                    state_intrs = list(getattr(state, "interrupts", None) or ())
+                    for task in getattr(state, "tasks", None) or ():
+                        state_intrs.extend(getattr(task, "interrupts", None) or ())
+                    if state_intrs:
+                        interrupts = state_intrs
+                except Exception:
+                    state = None
             if interrupts:
                 first = interrupts[0]
                 value = getattr(first, "value", first)
@@ -377,18 +388,20 @@ class AgentRuntime:
 
             answer = self._extract_last_ai_text(result)
             if not answer.strip():
-                # Recovery pass when reasoning model exhausts max_tokens without emitting text
-                retry_res = executor.invoke(
-                    {
-                        "messages": [
-                            HumanMessage(
-                                content="Hãy tổng hợp ngay câu trả lời cuối cùng bằng tiếng Việt từ các dữ liệu công cụ đã có."
-                            )
-                        ]
-                    },
-                    config=config,
-                )
-                answer = self._extract_last_ai_text(retry_res)
+                has_pending = bool(getattr(state, "next", None)) if state is not None else False
+                if not has_pending:
+                    # Recovery pass only when graph has genuinely finished without pending tool calls
+                    retry_res = executor.invoke(
+                        {
+                            "messages": [
+                                HumanMessage(
+                                    content="Hãy tổng hợp ngay câu trả lời cuối cùng bằng tiếng Việt từ các dữ liệu công cụ đã có."
+                                )
+                            ]
+                        },
+                        config=config,
+                    )
+                    answer = self._extract_last_ai_text(retry_res)
 
         return {
             "status": "done",

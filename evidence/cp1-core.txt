@@ -1,0 +1,24 @@
+=== CP1 CORE VERIFICATION ===
+pg_isready: /var/run/postgresql:5432 - accepting connections
+ext_vector=1
+dbs=agent,airflow,capstone,langfuse,litellm
+roles=agent_app,agent_state,airflow,cdc,ingest,langfuse,litellm
+accounts=200
+orders=2000
+credit_requests=300
+minio_buckets:
+[2026-12-16 15:27:26 UTC]     0B artifacts/
+[2026-12-16 15:27:26 UTC]     0B lake/
+[2026-12-16 15:27:26 UTC]     0B langfuse/
+qdrant_unauth_status=401
+qdrant_auth_status=200
+litellm_liveliness=200
+litellm_invalid_key_status=401
+litellm_embed_dim=384
+litellm_chat_status=200 model=llm answer=2+2 bằng 4.
+litellm_metrics_ok=True (auth=Bearer)
+provision_keys_exit=0
+Provisioned key for agent-api
+Provisioned key for research-agent
+Provisioned key for knowledge
+Provisioned key for pipeline

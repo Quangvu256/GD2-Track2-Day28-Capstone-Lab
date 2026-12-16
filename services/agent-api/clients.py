@@ -91,7 +91,6 @@ class McpGatewayClient:
         headers = {
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
-            "Authorization": f"Bearer {self.litellm_api_key}" if self.litellm_api_key else bearer,
             "x-mcp-data-authorization": bearer,
             "x-mcp-knowledge-authorization": bearer,
             "x-mcp-actions-authorization": bearer,
@@ -102,6 +101,46 @@ class McpGatewayClient:
             headers["traceparent"] = traceparent
         return headers
 
+    def _rpc_with_session(
+        self,
+        method: str,
+        params: dict[str, Any],
+        user_jwt: str,
+        traceparent: str | None = None,
+        timeout: float = 30.0,
+    ) -> tuple[int, dict[str, Any]]:
+        headers = self._headers(user_jwt, traceparent)
+        init_body = {
+            "jsonrpc": "2.0",
+            "id": str(uuid.uuid4()),
+            "method": "initialize",
+            "params": {
+                "protocolVersion": "2025-11-25",
+                "capabilities": {},
+                "clientInfo": {"name": "day28-agent-api", "version": "1.0.0"},
+            },
+        }
+        rpc_body = {
+            "jsonrpc": "2.0",
+            "id": str(uuid.uuid4()),
+            "method": method,
+            "params": params,
+        }
+        with httpx.Client(timeout=timeout) as client:
+            init_resp = client.post(self.endpoint, json=init_body, headers=headers)
+            if init_resp.status_code in (401, 403):
+                return init_resp.status_code, {}
+            init_resp.raise_for_status()
+            sid = init_resp.headers.get("mcp-session-id")
+            call_headers = dict(headers)
+            if sid:
+                call_headers["mcp-session-id"] = sid
+            resp = client.post(self.endpoint, json=rpc_body, headers=call_headers)
+            if resp.status_code in (401, 403):
+                return resp.status_code, {}
+            resp.raise_for_status()
+            return resp.status_code, _parse_mcp_response(resp)
+
     def list_tools(
         self, role: str, user_jwt: str, traceparent: str | None = None
     ) -> list[dict[str, Any]]:
@@ -110,20 +149,11 @@ class McpGatewayClient:
         if cached and cached.expires_at > now:
             return cached.tools
 
-        rpc_body = {
-            "jsonrpc": "2.0",
-            "id": str(uuid.uuid4()),
-            "method": "tools/list",
-            "params": {},
-        }
-        with httpx.Client(timeout=20.0) as client:
-            resp = client.post(
-                self.endpoint,
-                json=rpc_body,
-                headers=self._headers(user_jwt, traceparent),
-            )
-            resp.raise_for_status()
-            payload = _parse_mcp_response(resp)
+        status_code, payload = self._rpc_with_session(
+            "tools/list", {}, user_jwt=user_jwt, traceparent=traceparent, timeout=20.0
+        )
+        if status_code in (401, 403):
+            raise PermissionError(f"Gateway denied tools/list: HTTP {status_code}")
 
         result = payload.get("result") or {}
         tools = result.get("tools") or []
@@ -156,22 +186,15 @@ class McpGatewayClient:
             except Exception:
                 raw_name = short_name
 
-        rpc_body = {
-            "jsonrpc": "2.0",
-            "id": str(uuid.uuid4()),
-            "method": "tools/call",
-            "params": {"name": raw_name, "arguments": arguments},
-        }
-        with httpx.Client(timeout=30.0) as client:
-            resp = client.post(
-                self.endpoint,
-                json=rpc_body,
-                headers=self._headers(user_jwt, traceparent),
-            )
-            if resp.status_code in (401, 403):
-                raise PermissionError(f"Gateway denied tool {short_name}: HTTP {resp.status_code}")
-            resp.raise_for_status()
-            payload = _parse_mcp_response(resp)
+        status_code, payload = self._rpc_with_session(
+            "tools/call",
+            {"name": raw_name, "arguments": arguments},
+            user_jwt=user_jwt,
+            traceparent=traceparent,
+            timeout=30.0,
+        )
+        if status_code in (401, 403):
+            raise PermissionError(f"Gateway denied tool {short_name}: HTTP {status_code}")
         return _unwrap_mcp_result(payload)
 
 

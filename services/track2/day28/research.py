@@ -33,9 +33,13 @@ async def search(question):
             async with ClientSession(streams[0], streams[1]) as session:
                 await session.initialize()
                 result = await session.call_tool("search_documents", {"query": question, "top_k": 4})
-                if result.isError or not result.structuredContent:
+                if result.isError:
                     raise RuntimeError("Document search failed")
-                return result.structuredContent["documents"]
+                if result.structuredContent:
+                    return result.structuredContent["documents"]
+                if result.content and getattr(result.content[0], "text", None):
+                    return json.loads(result.content[0].text)["documents"]
+                raise RuntimeError("Document search returned empty content")
 
 
 async def summarize(question, documents):

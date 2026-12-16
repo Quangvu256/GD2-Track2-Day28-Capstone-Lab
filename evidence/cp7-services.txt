@@ -1,0 +1,49 @@
+﻿=== DOCKER COMPOSE PS ===
+NAME                            IMAGE                                                   COMMAND                  SERVICE             CREATED          STATUS                    PORTS
+vin-day28-agent-api-1           vin-day28-agent-api                                     "uvicorn app:app --h…"   agent-api           5 minutes ago    Up 52 seconds (healthy)   127.0.0.1:28101->8000/tcp
+vin-day28-airflow-1             apache/airflow:2.11.1-python3.11                        "/usr/bin/dumb-init …"   airflow             34 minutes ago   Up 33 minutes (healthy)   127.0.0.1:28102->8080/tcp
+vin-day28-airflow-scheduler-1   apache/airflow:2.11.1-python3.11                        "/usr/bin/dumb-init …"   airflow-scheduler   34 minutes ago   Up 32 minutes (healthy)   8080/tcp
+vin-day28-clickhouse-1          clickhouse/clickhouse-server:25.8.33.6-alpine           "/entrypoint.sh"         clickhouse          24 minutes ago   Up 24 minutes (healthy)   8123/tcp, 9000/tcp, 9009/tcp
+vin-day28-connect-1             quay.io/debezium/connect:3.2.0.Final                    "/docker-entrypoint.…"   connect             34 minutes ago   Up 33 minutes (healthy)   127.0.0.1:28115->8083/tcp
+vin-day28-grafana-1             grafana/grafana:12.1.1                                  "/run.sh"                grafana             27 minutes ago   Up 27 minutes (healthy)   127.0.0.1:28105->3000/tcp
+vin-day28-kafka-1               apache/kafka:3.9.1                                      "/__cacert_entrypoin…"   kafka               34 minutes ago   Up 34 minutes (healthy)   9092/tcp
+vin-day28-langfuse-web-1        langfuse/langfuse:3.227.1                               "dumb-init -- ./web/…"   langfuse-web        20 minutes ago   Up 20 minutes (healthy)   127.0.0.1:28109->3000/tcp
+vin-day28-langfuse-worker-1     langfuse/langfuse-worker:3.227.1                        "dumb-init -- ./work…"   langfuse-worker     27 minutes ago   Up 21 minutes             3030/tcp
+vin-day28-litellm-1             ghcr.io/berriai/litellm:v1.112.7                        "/app/docker-entrypo…"   litellm             17 minutes ago   Up 17 minutes (healthy)   127.0.0.1:28108->4000/tcp
+vin-day28-mcp-actions-1         vin-day28-mcp-actions                                   "uvicorn day28.mcp_s…"   mcp-actions         29 minutes ago   Up 29 minutes (healthy)   127.0.0.1:28114->8000/tcp
+vin-day28-mcp-data-1            vin-day28-mcp-data                                      "uvicorn day28.mcp_s…"   mcp-data            29 minutes ago   Up 29 minutes (healthy)   127.0.0.1:28112->8000/tcp
+vin-day28-mcp-knowledge-1       vin-day28-mcp-knowledge                                 "uvicorn day28.mcp_s…"   mcp-knowledge       29 minutes ago   Up 29 minutes (healthy)   127.0.0.1:28113->8000/tcp
+vin-day28-minio-1               ghcr.io/coollabsio/minio:RELEASE.2025-04-22T22-12-26Z   "/usr/bin/docker-ent…"   minio               2 hours ago      Up 40 minutes (healthy)   127.0.0.1:28103->9000/tcp, 127.0.0.1:28104->9001/tcp
+vin-day28-pipeline-1            vin-day28-pipeline                                      "uvicorn app:app --h…"   pipeline            29 minutes ago   Up 19 minutes (healthy)   127.0.0.1:28116->8000/tcp
+vin-day28-postgres-1            pgvector/pgvector:pg16                                  "docker-entrypoint.s…"   postgres            2 hours ago      Up 40 minutes (healthy)   5432/tcp
+vin-day28-prometheus-1          prom/prometheus:v3.5.0                                  "/bin/prometheus --c…"   prometheus          27 minutes ago   Up 27 minutes (healthy)   127.0.0.1:28106->9090/tcp
+vin-day28-qdrant-1              qdrant/qdrant:v1.20.3                                   "./entrypoint.sh"        qdrant              2 hours ago      Up 40 minutes             127.0.0.1:28107->6333/tcp
+vin-day28-redis-1               redis:7.2.11-alpine                                     "docker-entrypoint.s…"   redis               27 minutes ago   Up 27 minutes (healthy)   6379/tcp
+vin-day28-research-agent-1      vin-day28-research-agent                                "uvicorn day28.resea…"   research-agent      9 minutes ago    Up 9 minutes (healthy)    127.0.0.1:28111->8000/tcp
+vin-day28-sandbox-runner-1      vin-day28-sandbox-runner                                "uvicorn app:app --h…"   sandbox-runner      7 minutes ago    Up 7 minutes (healthy)    8000/tcp
+vin-day28-vllm-embedding-1      vllm/vllm-openai-cpu:v0.35.0                            "vllm serve --model …"   vllm-embedding      2 hours ago      Up 40 minutes (healthy)   
+
+=== DOCKER STATS ===
+NAME                            CPU %     MEM USAGE / LIMIT     MEM %
+vin-day28-agent-api-1           0.26%     126.6MiB / 512MiB     24.73%
+vin-day28-sandbox-runner-1      0.19%     51.23MiB / 384MiB     13.34%
+vin-day28-research-agent-1      0.20%     58.57MiB / 384MiB     15.25%
+vin-day28-litellm-1             0.45%     1.03GiB / 2GiB        51.51%
+vin-day28-langfuse-web-1        1.63%     1.091GiB / 2GiB       54.57%
+vin-day28-clickhouse-1          6.03%     689.9MiB / 2GiB       33.69%
+vin-day28-langfuse-worker-1     0.92%     390.9MiB / 1.465GiB   26.06%
+vin-day28-grafana-1             3.73%     209.2MiB / 512MiB     40.86%
+vin-day28-redis-1               0.41%     12.38MiB / 256MiB     4.84%
+vin-day28-prometheus-1          2.61%     93.8MiB / 512MiB      18.32%
+vin-day28-pipeline-1            0.17%     199.7MiB / 2GiB       9.75%
+vin-day28-mcp-knowledge-1       0.26%     63MiB / 384MiB        16.41%
+vin-day28-mcp-actions-1         0.27%     61.54MiB / 384MiB     16.02%
+vin-day28-mcp-data-1            0.24%     67.65MiB / 384MiB     17.62%
+vin-day28-airflow-scheduler-1   1.94%     742MiB / 1.758GiB     41.22%
+vin-day28-connect-1             1.08%     872.7MiB / 1.27GiB    67.13%
+vin-day28-airflow-1             0.20%     910.9MiB / 1.758GiB   50.61%
+vin-day28-kafka-1               139.09%   630.3MiB / 1.172GiB   52.53%
+vin-day28-vllm-embedding-1      1.90%     3.553GiB / 5GiB       71.06%
+vin-day28-postgres-1            3.44%     246.9MiB / 1GiB       24.11%
+vin-day28-qdrant-1              0.60%     53.75MiB / 1GiB       5.25%
+vin-day28-minio-1               0.07%     343.3MiB / 800MiB     42.91%

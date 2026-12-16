@@ -30,6 +30,8 @@ volumes:
 secrets:
   qdrant_api_key:
     file: .work/qdrant_api_key
+  litellm_master_key:
+    file: .work/litellm_master_key
 
 x-env-common: &env-common
   env_file:
@@ -78,7 +80,7 @@ services:
     restart: unless-stopped
 
   minio:
-    image: minio/minio:RELEASE.2025-02-28T09-55-16Z
+    image: ghcr.io/coollabsio/minio:RELEASE.2025-04-22T22-12-26Z
     profiles: ["core"]
     <<: *env-common
     command: server /data --console-address ":9001"
@@ -103,15 +105,23 @@ services:
     restart: unless-stopped
 
   minio-init:
-    image: minio/mc:RELEASE.2025-02-21T16-00-46Z
+    image: ghcr.io/coollabsio/minio:RELEASE.2025-04-22T22-12-26Z
     profiles: ["core"]
     <<: *env-common
-    entrypoint:
-      - /bin/sh
-      - -c
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
       - |
-        mc alias set local http://minio:9000 "$${MINIO_ROOT_USER:-minioadmin}" "$${MINIO_ROOT_PASSWORD:-dev_minio_password_change_me}" &&
-        mc mb --ignore-existing local/lake local/artifacts local/langfuse
+        for i in $$(seq 1 15); do
+          if mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD" &&
+             mc mb --ignore-existing local/lake local/artifacts local/langfuse; then
+            exit 0
+          fi
+          sleep 2
+        done
+        exit 1
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-dev_minio_password_change_me}
     networks:
       - core-net
     depends_on:
@@ -149,7 +159,9 @@ services:
       - --served-model-name
       - embed
       - --max-model-len
-      - "512"
+      - "128"
+      - --dtype
+      - float32
       - --port
       - "8000"
     environment:
@@ -658,7 +670,7 @@ services:
       - obs-net
     mem_limit: 2g
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8123/ping"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:8123/ping"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -687,6 +699,7 @@ services:
     profiles: ["observability"]
     <<: *env-common
     environment:
+      HOSTNAME: "0.0.0.0"
       DATABASE_URL: postgresql://langfuse:${LANGFUSE_DB_PASSWORD:-dev_langfuse_pw}@postgres:5432/langfuse
       CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
       CLICKHOUSE_URL: http://clickhouse:8123
@@ -782,6 +795,7 @@ services:
       - ./config/track2/prometheus/slo.yaml:/etc/prometheus/slo.yaml:ro
     secrets:
       - qdrant_api_key
+      - litellm_master_key
     networks:
       - obs-net
     mem_limit: 512m

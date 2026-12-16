@@ -59,5 +59,10 @@ if (-not (Test-Path ".work")) {
     $existing["QDRANT_API_KEY"],
     [System.Text.UTF8Encoding]::new($false)
 )
+[System.IO.File]::WriteAllText(
+    (Join-Path (Resolve-Path ".work").Path "litellm_master_key"),
+    $existing["LITELLM_MASTER_KEY"],
+    [System.Text.UTF8Encoding]::new($false)
+)
 
 Write-Host "Initialized $EnvFile idempotently. Create .llm.env with LLM_API_KEY and LLM_MODEL before running make up."

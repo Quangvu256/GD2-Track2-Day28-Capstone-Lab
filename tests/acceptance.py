@@ -391,10 +391,18 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
             capture_output=True,
         )
         deadline = time.monotonic() + 60
+        ok_streak = 0
         while time.monotonic() < deadline:
-            hc, _ = http_json("GET", f"{BASE_URL}/health", timeout=3.0)
-            if hc == 200:
-                break
+            try:
+                hc, _ = http_json("GET", f"{BASE_URL}/health", timeout=3.0)
+                if hc == 200:
+                    ok_streak += 1
+                    if ok_streak >= 2:
+                        break
+                    time.sleep(1)
+                    continue
+            except Exception:
+                ok_streak = 0
             time.sleep(2)
         else:
             raise TimeoutError("agent-api failed to become healthy after restart")

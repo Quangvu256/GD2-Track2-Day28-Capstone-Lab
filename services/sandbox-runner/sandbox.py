@@ -62,8 +62,6 @@ def build_container_kwargs(code: str, image: str, runtime: str) -> dict[str, Any
         "tmpfs": {"/tmp": "rw,noexec,nosuid,size=64m"},
         "runtime": runtime,
         "detach": True,
-        "stdout": True,
-        "stderr": True,
     }
 
 

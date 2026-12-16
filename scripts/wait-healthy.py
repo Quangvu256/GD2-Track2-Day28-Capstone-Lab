@@ -136,6 +136,8 @@ def main() -> int:
     profiles = args.profiles
     if "all" in profiles:
         profiles = ["core", "data", "agents", "observability"]
+    elif "core" not in profiles:
+        profiles = ["core", *profiles]
     return wait_until_ready(profiles, args.timeout)
 
 

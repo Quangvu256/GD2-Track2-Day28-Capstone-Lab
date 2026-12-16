@@ -1,0 +1,9 @@
+=== CP2 DATA & CDC VERIFICATION ===
+seed_sha256[accounts.json]=86f691be6da07ee0
+seed_sha256[orders.json]=52a7c6ca3acff1e1
+seed_sha256[credit_requests.json]=720613e97995959f
+seed_sha256[documents.json]=5203b992151bb0af
+debezium_status={"name": "day28-postgres-cdc", "connector": {"state": "RUNNING", "worker_id": "172.24.0.8:8083"}, "tasks": [{"id": 0, "state": "RUNNING", "worker_id": "172.24.0.8:8083"}], "type": "source"}
+kafka_vin_topics=['vin.crm.accounts', 'vin.erp.credit_requests', 'vin.erp.orders']
+live_cdc_update_bronze={"step": "bronze", "changed": true, "rows_ingested": 1, "quarantined": 0}
+live_cdc_restore_sync=200 OK

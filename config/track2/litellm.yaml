@@ -17,6 +17,7 @@ general_settings:
 
 litellm_settings:
   callbacks: ["prometheus", "langfuse_otel"]
+  drop_params: true
 
 mcp_servers:
   data:

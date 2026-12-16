@@ -59,5 +59,9 @@ qdrant_key="$(grep -E '^QDRANT_API_KEY=' "$ENV_FILE" | head -n1 | cut -d'=' -f2-
 printf '%s' "$qdrant_key" > .work/qdrant_api_key
 chmod 600 .work/qdrant_api_key
 
+litellm_key="$(grep -E '^LITELLM_MASTER_KEY=' "$ENV_FILE" | head -n1 | cut -d'=' -f2-)"
+printf '%s' "$litellm_key" > .work/litellm_master_key
+chmod 600 .work/litellm_master_key
+
 chmod 600 "$ENV_FILE"
 echo "Initialized $ENV_FILE safely (chmod 600). Put LLM_API_KEY and LLM_MODEL in .llm.env."

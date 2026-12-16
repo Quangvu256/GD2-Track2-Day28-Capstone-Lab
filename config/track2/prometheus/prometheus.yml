@@ -7,6 +7,8 @@ scrape_configs:
     static_configs: [{targets: ["agent-api:8000"]}]
   - job_name: litellm
     metrics_path: /metrics/
+    authorization:
+      credentials_file: /run/secrets/litellm_master_key
     static_configs: [{targets: ["litellm:4000"]}]
   - job_name: mcp-data
     static_configs: [{targets: ["mcp-data:8000"]}]
