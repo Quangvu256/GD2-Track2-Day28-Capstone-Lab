@@ -1,0 +1,91 @@
+version: "1.0"
+kind: DataContract
+id: day28-silver-contract
+checks:
+  - name: accounts_not_empty
+    table: accounts
+    sql: "SELECT CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END FROM accounts"
+
+  - name: orders_not_empty
+    table: orders
+    sql: "SELECT CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END FROM orders"
+
+  - name: credit_requests_not_empty
+    table: credit_requests
+    sql: "SELECT CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END FROM credit_requests"
+
+  - name: documents_not_empty
+    table: documents
+    sql: "SELECT CASE WHEN COUNT(*) = 0 THEN 1 ELSE 0 END FROM documents"
+
+  - name: accounts_unique_id
+    table: accounts
+    sql: "SELECT COUNT(*) FROM (SELECT id FROM accounts GROUP BY id HAVING COUNT(*) > 1) t"
+
+  - name: orders_unique_id
+    table: orders
+    sql: "SELECT COUNT(*) FROM (SELECT id FROM orders GROUP BY id HAVING COUNT(*) > 1) t"
+
+  - name: credit_requests_unique_id
+    table: credit_requests
+    sql: "SELECT COUNT(*) FROM (SELECT id FROM credit_requests GROUP BY id HAVING COUNT(*) > 1) t"
+
+  - name: documents_unique_id
+    table: documents
+    sql: "SELECT COUNT(*) FROM (SELECT id FROM documents GROUP BY id HAVING COUNT(*) > 1) t"
+
+  - name: accounts_non_empty_name
+    table: accounts
+    sql: "SELECT COUNT(*) FROM accounts WHERE display_name IS NULL OR TRIM(display_name) = ''"
+
+  - name: accounts_valid_status
+    table: accounts
+    sql: "SELECT COUNT(*) FROM accounts WHERE status NOT IN ('active', 'paused', 'pending')"
+
+  - name: accounts_valid_segment
+    table: accounts
+    sql: "SELECT COUNT(*) FROM accounts WHERE segment NOT IN ('sme', 'mid', 'enterprise')"
+
+  - name: accounts_non_negative_credit
+    table: accounts
+    sql: "SELECT COUNT(*) FROM accounts WHERE credit_vnd < 0 OR credit_vnd IS NULL"
+
+  - name: accounts_segment_credit_cap
+    table: accounts
+    sql: |
+      SELECT COUNT(*) FROM accounts
+      WHERE (segment = 'sme' AND credit_vnd > 400000000)
+         OR (segment = 'mid' AND credit_vnd > 2000000000)
+         OR (segment = 'enterprise' AND credit_vnd > 10000000000)
+
+  - name: orders_valid_status
+    table: orders
+    sql: "SELECT COUNT(*) FROM orders WHERE status NOT IN ('draft', 'confirmed', 'paid')"
+
+  - name: orders_non_negative_amount
+    table: orders
+    sql: "SELECT COUNT(*) FROM orders WHERE amount_vnd < 0 OR amount_vnd IS NULL"
+
+  - name: orders_fk_account
+    table: orders
+    sql: "SELECT COUNT(*) FROM orders o LEFT JOIN accounts a ON o.account_id = a.id WHERE a.id IS NULL"
+
+  - name: credit_requests_positive_amount
+    table: credit_requests
+    sql: "SELECT COUNT(*) FROM credit_requests WHERE requested_vnd <= 0 OR requested_vnd IS NULL"
+
+  - name: credit_requests_valid_status
+    table: credit_requests
+    sql: "SELECT COUNT(*) FROM credit_requests WHERE status NOT IN ('submitted', 'approved', 'rejected')"
+
+  - name: credit_requests_fk_account
+    table: credit_requests
+    sql: "SELECT COUNT(*) FROM credit_requests r LEFT JOIN accounts a ON r.account_id = a.id WHERE a.id IS NULL"
+
+  - name: documents_valid_min_role
+    table: documents
+    sql: "SELECT COUNT(*) FROM documents WHERE min_role NOT IN ('viewer', 'analyst', 'admin')"
+
+  - name: documents_non_empty_content
+    table: documents
+    sql: "SELECT COUNT(*) FROM documents WHERE content IS NULL OR TRIM(content) = '' OR title IS NULL OR TRIM(title) = ''"
