@@ -91,7 +91,9 @@ def normalize_tool_name(raw_name: str) -> str:
     for sep in ("__", "-", "/"):
         if sep in name:
             prefix, candidate = name.rsplit(sep, 1)
-            if candidate in TOOL_ROLES and prefix.startswith("mcp"):
+            if candidate in TOOL_ROLES and (
+                prefix in {"data", "knowledge", "actions"} or prefix.startswith("mcp")
+            ):
                 return candidate
     return name
 

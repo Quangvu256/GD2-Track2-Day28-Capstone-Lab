@@ -48,9 +48,16 @@ Ensure-Var "ADMIN_PASSWORD" (New-HexSecret 16)
 Ensure-Var "CLICKHOUSE_PASSWORD" (New-HexSecret 16)
 Ensure-Var "REDIS_PASSWORD" (New-HexSecret 16)
 Ensure-Var "LANGFUSE_ENCRYPTION_KEY" (New-HexSecret 32)
-Ensure-Var "LANGFUSE_INIT_PROJECT_PUBLIC_KEY" ("lf-pk-" + (New-HexSecret 8))
-Ensure-Var "LANGFUSE_INIT_PROJECT_SECRET_KEY" ("lf-sk-" + (New-HexSecret 8))
-Ensure-Var "LITELLM_AGENT_KEY" ("sk-agent-" + (New-HexSecret 12))
-Ensure-Var "LITELLM_RESEARCH_KEY" ("sk-research-" + (New-HexSecret 12))
+Ensure-Var "LANGFUSE_INIT_PROJECT_PUBLIC_KEY" ("pk-lf-" + (New-HexSecret 8))
+Ensure-Var "LANGFUSE_INIT_PROJECT_SECRET_KEY" ("sk-lf-" + (New-HexSecret 8))
+
+if (-not (Test-Path ".work")) {
+    New-Item -ItemType Directory -Path ".work" | Out-Null
+}
+[System.IO.File]::WriteAllText(
+    (Join-Path (Resolve-Path ".work").Path "qdrant_api_key"),
+    $existing["QDRANT_API_KEY"],
+    [System.Text.UTF8Encoding]::new($false)
+)
 
 Write-Host "Initialized $EnvFile idempotently. Create .llm.env with LLM_API_KEY and LLM_MODEL before running make up."

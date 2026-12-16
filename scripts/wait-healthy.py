@@ -83,7 +83,7 @@ def check_external_probes(profiles: list[str], env: dict[str, str]) -> list[str]
 def wait_until_ready(profiles: list[str], timeout_sec: int) -> int:
     env = load_dotenv(Path(".env"))
     deadline = time.monotonic() + timeout_sec
-    one_shot_services = {"register-cdc"}
+    one_shot_services = {"register-cdc", "minio-init", "provision-keys", "airflow-init"}
 
     while time.monotonic() < deadline:
         items = compose_ps(profiles)

@@ -13,21 +13,21 @@ model_list:
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
-  database_url: os.environ/LITELLM_DATABASE_URL
+  database_url: os.environ/DATABASE_URL
 
 litellm_settings:
   callbacks: ["prometheus", "langfuse_otel"]
 
 mcp_servers:
   data:
-    url: http://mcp-data:28112/mcp
+    url: http://mcp-data:8000/mcp
     transport: http
     extra_headers: ["authorization"]
   knowledge:
-    url: http://mcp-knowledge:28113/mcp
+    url: http://mcp-knowledge:8000/mcp
     transport: http
     extra_headers: ["authorization"]
   actions:
-    url: http://mcp-actions:28114/mcp
+    url: http://mcp-actions:8000/mcp
     transport: http
     extra_headers: ["authorization"]

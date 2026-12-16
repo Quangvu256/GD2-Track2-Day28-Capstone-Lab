@@ -2,7 +2,9 @@
 
 | Họ tên | MSSV | GitHub | Vai chính | Vai phụ |
 |---|---|---|---|---|
-| _(điền)_ | | | | |
+| Nguyễn Thị Thanh Bình | 2A202603497 | @ThanhBinh101 | Data (Track 1: Postgres, Debezium, Kafka, Airflow, Delta, Contract, Lineage, Qdrant) | Kiểm thử dữ liệu |
+| Nguyễn Ngọc Vinh | 2A202603877 | @cuakicuc4444 | Gateway/Tools & Observability (Track 2: LiteLLM, JWT/RBAC, 3 MCP, A2A, Prometheus, Grafana, Langfuse) | Review bảo mật |
+| Vũ Trọng Quang | 2A202603535 | @Quangvu256 | Platform, Agent & Tích hợp/Báo cáo (Track 3: Compose, Makefile, Agent API, Sandbox, QA/Acceptance) | Demo E2E |
 
 Vai gợi ý (nhóm 3 người gộp bớt, nhóm 6 người tách riêng):
 - **Platform**: compose, mạng, volume, healthcheck, `make up`, secret/env.

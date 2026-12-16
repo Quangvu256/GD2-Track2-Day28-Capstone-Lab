@@ -23,8 +23,8 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
     IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'agent_app') THEN
       CREATE ROLE agent_app LOGIN PASSWORD '${APP_DB_PASSWORD:-dev_app_pw}';
     END IF;
-    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'debezium') THEN
-      CREATE ROLE debezium WITH REPLICATION LOGIN PASSWORD '${DEBEZIUM_DB_PASSWORD:-dev_debezium_pw}';
+    IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'cdc') THEN
+      CREATE ROLE cdc WITH REPLICATION LOGIN PASSWORD '${CDC_PASSWORD:-dev_cdc_pw}';
     END IF;
   END
   \$\$;
@@ -41,6 +41,8 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-E
 EOSQL
 
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "capstone" <<-EOSQL
+  CREATE EXTENSION IF NOT EXISTS vector;
+
   CREATE SCHEMA IF NOT EXISTS crm;
   CREATE SCHEMA IF NOT EXISTS erp;
   CREATE SCHEMA IF NOT EXISTS serving;
@@ -118,15 +120,61 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "capstone" <<-EOSQL
 
   -- Least-privilege grants
   GRANT USAGE ON SCHEMA crm, erp, serving, audit TO ingest, agent_app;
-  GRANT USAGE ON SCHEMA crm, erp TO debezium;
+  GRANT USAGE ON SCHEMA crm, erp TO cdc;
 
-  GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA crm, erp, serving, audit TO ingest;
+  -- cdc: REPLICATION + SELECT only on source tables
+  GRANT SELECT ON crm.accounts, erp.orders, erp.credit_requests TO cdc;
+
+  -- ingest: SELECT source, read/write serving & audit
+  GRANT SELECT ON ALL TABLES IN SCHEMA crm, erp TO ingest;
+  GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA serving, audit TO ingest;
   GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA audit TO ingest;
 
+  -- agent_app: read CRM/ERP/serving, INSERT-only on erp.credit_requests & audit.events
   GRANT SELECT ON ALL TABLES IN SCHEMA crm, erp, serving TO agent_app;
-  GRANT INSERT, UPDATE ON erp.credit_requests TO agent_app;
+  GRANT INSERT ON erp.credit_requests TO agent_app;
   GRANT INSERT ON audit.events TO agent_app;
   GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA audit TO agent_app;
-
-  GRANT SELECT ON crm.accounts, erp.orders, erp.credit_requests TO debezium;
 EOSQL
+
+# Deterministic idempotent seeding on clean volume init
+if [[ -f /seed/accounts.json && -f /seed/orders.json && -f /seed/credit_requests.json ]]; then
+  psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "capstone" <<-EOSQL
+    INSERT INTO crm.accounts (id, display_name, region, segment, status, credit_vnd, updated_at)
+    SELECT id, display_name, region, segment, status, credit_vnd, updated_at
+    FROM jsonb_to_recordset(pg_read_file('/seed/accounts.json')::jsonb) AS x(
+      id TEXT,
+      display_name TEXT,
+      region TEXT,
+      segment TEXT,
+      status TEXT,
+      credit_vnd BIGINT,
+      updated_at TIMESTAMPTZ
+    )
+    ON CONFLICT (id) DO NOTHING;
+
+    INSERT INTO erp.orders (id, account_id, amount_vnd, status, updated_at)
+    SELECT id, account_id, amount_vnd, status, updated_at
+    FROM jsonb_to_recordset(pg_read_file('/seed/orders.json')::jsonb) AS x(
+      id TEXT,
+      account_id TEXT,
+      amount_vnd BIGINT,
+      status TEXT,
+      updated_at TIMESTAMPTZ
+    )
+    ON CONFLICT (id) DO NOTHING;
+
+    INSERT INTO erp.credit_requests (id, account_id, requested_vnd, reason, status, idempotency_key, updated_at)
+    SELECT id, account_id, requested_vnd, reason, status, idempotency_key, updated_at
+    FROM jsonb_to_recordset(pg_read_file('/seed/credit_requests.json')::jsonb) AS x(
+      id TEXT,
+      account_id TEXT,
+      requested_vnd BIGINT,
+      reason TEXT,
+      status TEXT,
+      idempotency_key TEXT,
+      updated_at TIMESTAMPTZ
+    )
+    ON CONFLICT (id) DO NOTHING;
+EOSQL
+fi

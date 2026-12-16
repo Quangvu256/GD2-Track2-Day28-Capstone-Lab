@@ -45,6 +45,7 @@ up: init-env
 	$(PYTHON) scripts/wait-healthy.py --profile core --profile data --profile agents
 	$(COMPOSE) --profile core --profile data --profile agents --profile observability up -d --build
 	$(PYTHON) scripts/wait-healthy.py --profile all
+	$(PYTHON) scripts/bootstrap-data.py
 
 test:
 	$(PYTHON) tests/acceptance.py

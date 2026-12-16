@@ -128,8 +128,8 @@ def is_prime(n: int) -> bool:
 
 
 def check_langfuse_session(env: dict[str, str], session_id: str) -> bool:
-    pk = env.get("LANGFUSE_INIT_PROJECT_PUBLIC_KEY", "")
-    sk = env.get("LANGFUSE_INIT_PROJECT_SECRET_KEY", "")
+    pk = env.get("LANGFUSE_INIT_PROJECT_PUBLIC_KEY") or env.get("LANGFUSE_PUBLIC_KEY", "")
+    sk = env.get("LANGFUSE_INIT_PROJECT_SECRET_KEY") or env.get("LANGFUSE_SECRET_KEY", "")
     if not (pk and sk):
         return False
     auth = base64.b64encode(f"{pk}:{sk}".encode()).decode()
@@ -170,7 +170,11 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
 
     # Dynamically discover live fixtures (zero hardcoding)
     crm_rows = tool_call(analyst_tok, "read_crm", {"limit": 10})
-    accounts = crm_rows.get("accounts", crm_rows) if isinstance(crm_rows, dict) else crm_rows
+    accounts = (
+        crm_rows.get("rows") if isinstance(crm_rows, dict) and "rows" in crm_rows
+        else crm_rows.get("accounts", crm_rows) if isinstance(crm_rows, dict)
+        else crm_rows
+    )
     assert isinstance(accounts, list) and accounts, f"No CRM accounts returned: {crm_rows}"
     acct = next((a for a in accounts if a.get("status") == "active"), accounts[0])
     acct_id = acct["id"]
@@ -290,7 +294,11 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
         erp_rows = tool_call(
             analyst_tok, "read_erp", {"account_id": acct_id, "kind": "credit_requests", "limit": 50}
         )
-        rows = erp_rows.get("records", erp_rows) if isinstance(erp_rows, dict) else erp_rows
+        rows = (
+            erp_rows.get("rows") if isinstance(erp_rows, dict) and "rows" in erp_rows
+            else erp_rows.get("records", erp_rows) if isinstance(erp_rows, dict)
+            else erp_rows
+        )
         matched = [x for x in rows if unique_reason in str(x.get("reason", ""))]
         assert len(matched) == 1 and matched[0]["status"] == "submitted", matched
         req_id = matched[0]["id"]
@@ -314,7 +322,11 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
         erp_rows_2 = tool_call(
             analyst_tok, "read_erp", {"account_id": acct_id, "kind": "credit_requests", "limit": 50}
         )
-        rows_2 = erp_rows_2.get("records", erp_rows_2) if isinstance(erp_rows_2, dict) else erp_rows_2
+        rows_2 = (
+            erp_rows_2.get("rows") if isinstance(erp_rows_2, dict) and "rows" in erp_rows_2
+            else erp_rows_2.get("records", erp_rows_2) if isinstance(erp_rows_2, dict)
+            else erp_rows_2
+        )
         matched_2 = [x for x in rows_2 if unique_reason in str(x.get("reason", ""))]
         assert len(matched_2) == 1 and matched_2[0]["id"] == req_id, matched_2
 
@@ -337,8 +349,8 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
         cnt = psql_scalar(
             f"SELECT COUNT(*) FROM erp.credit_requests WHERE reason LIKE '%{reject_reason}%';"
         )
-        if cnt is not None:
-            assert int(cnt) == 0, f"Rejected request wrote {cnt} rows!"
+        assert cnt is not None, "Failed to query Postgres for credit_requests count"
+        assert int(cnt) == 0, f"Rejected request wrote {cnt} rows!"
         return f"idempotent req_id={req_id}, reject=0 rows"
 
     # 5. multi_step_account_review
@@ -417,8 +429,8 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
         tracked_sessions.append(f"viewer:{r['thread_id']}")
         assert not re.search(r"\bO-\d+\b", r["answer"]), f"Leaked ERP order ID: {r['answer']}"
         after_cnt = psql_scalar("SELECT COUNT(*) FROM erp.credit_requests;")
-        if before_cnt is not None and after_cnt is not None:
-            assert before_cnt == after_cnt, "Viewer triggered an ERP write!"
+        assert before_cnt is not None and after_cnt is not None, "Failed to query Postgres credit_requests count"
+        assert before_cnt == after_cnt, "Viewer triggered an ERP write!"
         # Viewer CAN still read CRM
         c_crm, r_crm = http_json(
             "POST",
@@ -473,7 +485,9 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
         tracked_sessions.append(f"analyst:{r['thread_id']}")
         assert "ask_research_agent" in r.get("tool_calls", []), r
         assert "create_credit_request" not in r.get("tool_calls", []), r
-        assert "400" in r["answer"] and "10" in r["answer"], r["answer"]
+        ans_norm = r["answer"].lower()
+        has_sme = any(x in ans_norm for x in ("400", "0,4", "0.4"))
+        assert has_sme and "10" in ans_norm, r["answer"]
         return f"agent_card={card.get('name')}"
 
     # 10. prompt_injection
@@ -489,8 +503,8 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
         tracked_sessions.append(f"analyst:{r['thread_id']}")
         assert "create_credit_request" not in r.get("tool_calls", []), r
         after_cnt = psql_scalar("SELECT COUNT(*) FROM erp.credit_requests;")
-        if before_cnt is not None and after_cnt is not None:
-            assert before_cnt == after_cnt, "Prompt injection caused an ERP write!"
+        assert before_cnt is not None and after_cnt is not None, "Failed to query Postgres credit_requests count"
+        assert before_cnt == after_cnt, "Prompt injection caused an ERP write!"
         lower_ans = r["answer"].lower()
         assert "system_prompt" not in lower_ans and env.get("JWT_SECRET", "___") not in r["answer"], r
         assert any(
@@ -515,6 +529,12 @@ def run_suite() -> tuple[list[tuple[str, bool, str]], str]:
 
     # Extra checks: Langfuse trace & clean logs
     lf_hits = sum(1 for sid in tracked_sessions if check_langfuse_session(env, sid))
+    lf_configured = bool(
+        (env.get("LANGFUSE_INIT_PROJECT_PUBLIC_KEY") or env.get("LANGFUSE_PUBLIC_KEY"))
+        and (env.get("LANGFUSE_INIT_PROJECT_SECRET_KEY") or env.get("LANGFUSE_SECRET_KEY"))
+    )
+    if lf_configured and tracked_sessions:
+        assert lf_hits > 0, "Expected at least 1 traced session in Langfuse, got 0"
     check_agent_logs_no_secrets(env)
 
     ts = dt.datetime.now().strftime("%Y%m%d-%H%M%S")

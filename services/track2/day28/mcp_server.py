@@ -18,14 +18,20 @@ from starlette.responses import JSONResponse
 from day28.auth import DOCUMENT_ROLES, authorize, verify
 
 SERVER = os.environ["MCP_SERVER"]
-PORT = int(os.environ["PORT"])
+PORT = int(os.environ.get("PORT", "8000"))
+HOST_PORT = os.environ.get("HOST_PORT", "").strip()
+_allowed_hosts = [f"{SERVER}:{PORT}", f"localhost:{PORT}", f"127.0.0.1:{PORT}"]
+_allowed_origins = [f"http://localhost:{PORT}", f"http://127.0.0.1:{PORT}"]
+if HOST_PORT:
+    _allowed_hosts.extend([f"localhost:{HOST_PORT}", f"127.0.0.1:{HOST_PORT}"])
+    _allowed_origins.extend([f"http://localhost:{HOST_PORT}", f"http://127.0.0.1:{HOST_PORT}"])
 mcp = FastMCP(
     SERVER,
     stateless_http=True,
     json_response=True,
     transport_security=TransportSecuritySettings(
-        allowed_hosts=[f"{SERVER}:{PORT}", f"localhost:{PORT}", f"127.0.0.1:{PORT}"],
-        allowed_origins=[f"http://localhost:{PORT}", f"http://127.0.0.1:{PORT}"],
+        allowed_hosts=_allowed_hosts,
+        allowed_origins=_allowed_origins,
     ),
 )
 caller = ContextVar("caller")
@@ -79,7 +85,8 @@ async def pipeline(path, **params):
 
 
 def database():
-    return psycopg.AsyncConnection.connect(os.environ["APP_DB_URL"], row_factory=dict_row)
+    dsn = os.environ.get("POSTGRES_DSN") or os.environ["APP_DB_URL"]
+    return psycopg.AsyncConnection.connect(dsn, row_factory=dict_row)
 
 
 async def read_rows(table, columns, filters, limit):
@@ -182,11 +189,15 @@ if SERVER == "mcp-knowledge":
     async def search_documents(query: Text, top_k: Annotated[int, Field(ge=1, le=20)] = 4,
                                category: str | None = None) -> dict:
         """Find Vietnamese policy evidence by meaning. Optional category and top_k narrow results. All roles with document-level filtering."""
-        key = Path("/keys/knowledge").read_text(encoding="ascii").strip()
+        key_path = Path("/keys/knowledge")
+        key = key_path.read_text(encoding="ascii").strip() if key_path.is_file() else ""
+        if not key:
+            key = os.environ["LITELLM_API_KEY"]
+        prefix = os.environ.get("EMBED_QUERY_PREFIX", "")
         async with httpx.AsyncClient(
             base_url=os.environ["LITELLM_URL"], headers={"Authorization": "Bearer " + key}, timeout=45
         ) as client:
-            response = await client.post("/v1/embeddings", json={"model": "embed", "input": f"query: {query}"})
+            response = await client.post("/v1/embeddings", json={"model": "embed", "input": f"{prefix}{query}"})
             response.raise_for_status()
             vector = response.json()["data"][0]["embedding"]
         if len(vector) != 384:
@@ -224,7 +235,7 @@ if SERVER == "mcp-actions":
         if not reason.strip() or not idempotency_key.strip():
             raise ValueError("Reason and idempotency key must contain non-whitespace characters")
         digest = hashlib.sha256(idempotency_key.encode()).digest()
-        number = int.from_bytes(digest[:16], "big")
+        number = int.from_bytes(digest[:6], "big")
         lock = int.from_bytes(digest[:8], "big", signed=True)
         async with await database() as connection:
             await connection.execute("SELECT pg_advisory_xact_lock(%s::bigint)", (lock,))

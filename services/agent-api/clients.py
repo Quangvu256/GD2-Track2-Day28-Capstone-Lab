@@ -46,7 +46,10 @@ def _unwrap_mcp_result(payload: dict[str, Any]) -> Any:
         if result.get("isError"):
             content = result.get("content") or []
             texts = [c.get("text", "") for c in content if isinstance(c, dict)]
-            raise RuntimeError(" ".join(t for t in texts if t) or "MCP tool returned error")
+            msg = " ".join(t for t in texts if t) or "MCP tool returned error"
+            if "forbidden" in msg.lower():
+                raise PermissionError(msg)
+            raise RuntimeError(msg)
         if "structuredContent" in result and result["structuredContent"] is not None:
             return result["structuredContent"]
         content = result.get("content")
@@ -93,6 +96,8 @@ class McpGatewayClient:
             "x-mcp-knowledge-authorization": bearer,
             "x-mcp-actions-authorization": bearer,
         }
+        if self.litellm_api_key:
+            headers["x-litellm-api-key"] = f"Bearer {self.litellm_api_key}"
         if traceparent:
             headers["traceparent"] = traceparent
         return headers
@@ -224,7 +229,7 @@ class ResearchA2AClient:
                 }
             },
         }
-        with httpx.Client(timeout=45.0) as client:
+        with httpx.Client(timeout=90.0) as client:
             resp = client.post(f"{self.base_url}/", json=rpc_body, headers=headers)
             resp.raise_for_status()
             payload = resp.json()
@@ -245,7 +250,15 @@ class ResearchA2AClient:
             if name == "answer":
                 extracted["answer"] = "\n".join(text_vals) if text_vals else (data_vals[0] if data_vals else "")
             elif name == "sources":
-                extracted["sources"] = data_vals[0] if data_vals else text_vals
+                if data_vals:
+                    extracted["sources"] = data_vals[0]
+                elif len(text_vals) == 1:
+                    try:
+                        extracted["sources"] = json.loads(text_vals[0])
+                    except json.JSONDecodeError:
+                        extracted["sources"] = text_vals
+                else:
+                    extracted["sources"] = text_vals
         if "answer" not in extracted:
             status_msg = (result.get("status") or {}).get("message") or {}
             parts = status_msg.get("parts") or []

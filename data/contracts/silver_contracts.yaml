@@ -30,6 +30,10 @@ checks:
     table: credit_requests
     sql: "SELECT COUNT(*) FROM (SELECT id FROM credit_requests GROUP BY id HAVING COUNT(*) > 1) t"
 
+  - name: credit_requests_unique_idempotency_key
+    table: credit_requests
+    sql: "SELECT COUNT(*) FROM (SELECT idempotency_key FROM credit_requests GROUP BY idempotency_key HAVING COUNT(*) > 1) t"
+
   - name: documents_unique_id
     table: documents
     sql: "SELECT COUNT(*) FROM (SELECT id FROM documents GROUP BY id HAVING COUNT(*) > 1) t"
@@ -38,13 +42,17 @@ checks:
     table: accounts
     sql: "SELECT COUNT(*) FROM accounts WHERE display_name IS NULL OR TRIM(display_name) = ''"
 
+  - name: accounts_non_empty_region
+    table: accounts
+    sql: "SELECT COUNT(*) FROM accounts WHERE region IS NULL OR TRIM(region) = ''"
+
   - name: accounts_valid_status
     table: accounts
-    sql: "SELECT COUNT(*) FROM accounts WHERE status NOT IN ('active', 'paused', 'pending')"
+    sql: "SELECT COUNT(*) FROM accounts WHERE status IS NULL OR status NOT IN ('active', 'paused', 'pending')"
 
   - name: accounts_valid_segment
     table: accounts
-    sql: "SELECT COUNT(*) FROM accounts WHERE segment NOT IN ('sme', 'mid', 'enterprise')"
+    sql: "SELECT COUNT(*) FROM accounts WHERE segment IS NULL OR segment NOT IN ('sme', 'mid', 'enterprise')"
 
   - name: accounts_non_negative_credit
     table: accounts
@@ -60,7 +68,7 @@ checks:
 
   - name: orders_valid_status
     table: orders
-    sql: "SELECT COUNT(*) FROM orders WHERE status NOT IN ('draft', 'confirmed', 'paid')"
+    sql: "SELECT COUNT(*) FROM orders WHERE status IS NULL OR status NOT IN ('draft', 'confirmed', 'paid')"
 
   - name: orders_non_negative_amount
     table: orders
@@ -74,9 +82,13 @@ checks:
     table: credit_requests
     sql: "SELECT COUNT(*) FROM credit_requests WHERE requested_vnd <= 0 OR requested_vnd IS NULL"
 
+  - name: credit_requests_non_empty_reason
+    table: credit_requests
+    sql: "SELECT COUNT(*) FROM credit_requests WHERE reason IS NULL OR TRIM(reason) = ''"
+
   - name: credit_requests_valid_status
     table: credit_requests
-    sql: "SELECT COUNT(*) FROM credit_requests WHERE status NOT IN ('submitted', 'approved', 'rejected')"
+    sql: "SELECT COUNT(*) FROM credit_requests WHERE status IS NULL OR status NOT IN ('submitted', 'approved', 'rejected')"
 
   - name: credit_requests_fk_account
     table: credit_requests
@@ -84,7 +96,15 @@ checks:
 
   - name: documents_valid_min_role
     table: documents
-    sql: "SELECT COUNT(*) FROM documents WHERE min_role NOT IN ('viewer', 'analyst', 'admin')"
+    sql: "SELECT COUNT(*) FROM documents WHERE min_role IS NULL OR min_role NOT IN ('viewer', 'analyst', 'admin')"
+
+  - name: documents_valid_category
+    table: documents
+    sql: "SELECT COUNT(*) FROM documents WHERE category IS NULL OR category NOT IN ('credit', 'order', 'data', 'ops', 'privacy', 'agent', 'vendor')"
+
+  - name: documents_valid_id_format
+    table: documents
+    sql: "SELECT COUNT(*) FROM documents WHERE id IS NULL OR id NOT LIKE 'DOC-%'"
 
   - name: documents_non_empty_content
     table: documents

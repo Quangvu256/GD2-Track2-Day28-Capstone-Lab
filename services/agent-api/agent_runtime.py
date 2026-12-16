@@ -33,14 +33,14 @@ class _ReadCrmInput(BaseModel):
     account_id: str | None = Field(default=None, description="Customer ID e.g. C-1001")
     region: str | None = Field(default=None, description="Region filter")
     segment: str | None = Field(default=None, description="Segment: sme|mid|enterprise")
-    limit: int = Field(default=20, ge=1, le=200)
+    limit: int = Field(default=20, ge=1, le=100)
 
 
 class _ReadErpInput(BaseModel):
     account_id: str | None = Field(default=None, description="Customer ID e.g. C-1001")
     kind: str = Field(default="orders", description="orders or credit_requests")
     status: str | None = Field(default=None, description="Optional status filter")
-    limit: int = Field(default=20, ge=1, le=200)
+    limit: int = Field(default=20, ge=1, le=100)
 
 
 class _QueryGoldInput(BaseModel):
@@ -136,12 +136,13 @@ class AgentRuntime:
             raise RuntimeError("AGENT_DB_URL is required for Postgres checkpointer")
         try:
             from langgraph.checkpoint.postgres import PostgresSaver
+            from psycopg.rows import dict_row
             from psycopg_pool import ConnectionPool
 
             self._pool = ConnectionPool(
                 conninfo=self.settings.agent_db_url,
                 max_size=10,
-                kwargs={"autocommit": True, "prepare_threshold": 0},
+                kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row},
             )
             saver = PostgresSaver(self._pool)
             saver.setup()

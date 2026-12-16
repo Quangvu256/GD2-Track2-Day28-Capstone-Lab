@@ -79,13 +79,20 @@ def probe() -> dict[str, str]:
 
 @app.post("/run", dependencies=[Depends(require_sandbox_token)])
 def execute(req: RunRequest) -> dict:
-    client = get_docker_client()
-    result = run_code(
-        docker_client=client,
-        code=req.code,
-        image=SANDBOX_IMAGE,
-        timeout_seconds=SANDBOX_TIMEOUT,
-    )
+    try:
+        client = get_docker_client()
+        result = run_code(
+            docker_client=client,
+            code=req.code,
+            image=SANDBOX_IMAGE,
+            timeout_seconds=SANDBOX_TIMEOUT,
+        )
+    except ValueError as exc:
+        SANDBOX_RUNS_TOTAL.labels(outcome="error").inc()
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        SANDBOX_RUNS_TOTAL.labels(outcome="error").inc()
+        raise HTTPException(status_code=500, detail=f"Sandbox execution error: {exc}") from exc
     SANDBOX_RUNS_TOTAL.labels(outcome=result.outcome).inc()
     return {
         "exit_code": result.exit_code,

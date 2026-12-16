@@ -22,6 +22,14 @@ volumes:
   clickhouse_data:
   redis_data:
   grafana_data:
+  key_agent_api:
+  key_research_agent:
+  key_knowledge:
+  key_pipeline:
+
+secrets:
+  qdrant_api_key:
+    file: .work/qdrant_api_key
 
 x-env-common: &env-common
   env_file:
@@ -57,6 +65,7 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
       - ./data/postgres-init:/docker-entrypoint-initdb.d:ro
+      - ./data/seed:/seed:ro
     networks:
       - core-net
     mem_limit: 1g
@@ -92,6 +101,24 @@ services:
       retries: 10
       start_period: 10s
     restart: unless-stopped
+
+  minio-init:
+    image: minio/mc:RELEASE.2025-02-21T16-00-46Z
+    profiles: ["core"]
+    <<: *env-common
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        mc alias set local http://minio:9000 "$${MINIO_ROOT_USER:-minioadmin}" "$${MINIO_ROOT_PASSWORD:-dev_minio_password_change_me}" &&
+        mc mb --ignore-existing local/lake local/artifacts local/langfuse
+    networks:
+      - core-net
+    depends_on:
+      minio:
+        condition: service_healthy
+    mem_limit: 128m
+    restart: "no"
 
   qdrant:
     image: qdrant/qdrant:v1.20.3
@@ -132,17 +159,18 @@ services:
       - ./models:/models:ro
     networks:
       - models
+    shm_size: 256m
     mem_limit: 5g
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
       interval: 15s
       timeout: 10s
       retries: 12
-      start_period: 60s
+      start_period: 90s
     restart: unless-stopped
 
   litellm:
-    image: ghcr.io/berriai/litellm:v1.111.0
+    image: ghcr.io/berriai/litellm:v1.112.7
     profiles: ["core"]
     env_file:
       - path: .env
@@ -158,10 +186,16 @@ services:
       DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD:-dev_litellm_pw}@postgres:5432/litellm
       LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-dev_litellm_master_key}
       STORE_MODEL_IN_DB: "True"
+      EMBED_UPSTREAM_KEY: unused
+      LANGFUSE_HOST: http://langfuse-web:3000
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY:-pk-lf-day28}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY:-sk-lf-day28}
+      LITELLM_OTEL_V2: "true"
+      LITELLM_OTEL_LANGFUSE_SPAN_SCOPE: "llm_only"
     ports:
       - "127.0.0.1:28108:4000"
     volumes:
-      - ./infra/litellm/config.yaml:/app/config.yaml:ro
+      - ./config/track2/litellm.yaml:/app/config.yaml:ro
     networks:
       - core-net
       - agents-net
@@ -180,6 +214,30 @@ services:
       retries: 12
       start_period: 30s
     restart: unless-stopped
+
+  provision-keys:
+    build:
+      context: .
+      dockerfile: services/track2/Dockerfile
+    profiles: ["core"]
+    <<: *env-common
+    user: "0:0"
+    command: ["python", "-m", "day28.provision_keys"]
+    environment:
+      LITELLM_URL: http://litellm:4000
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-dev_litellm_master_key}
+    volumes:
+      - key_agent_api:/keyrings/agent-api
+      - key_research_agent:/keyrings/research-agent
+      - key_knowledge:/keyrings/knowledge
+      - key_pipeline:/keyrings/pipeline
+    networks:
+      - core-net
+    depends_on:
+      litellm:
+        condition: service_healthy
+    mem_limit: 192m
+    restart: "no"
 
   # ==========================================================================
   # PROFILE: data (Kafka KRaft, Debezium Connect, register-cdc, Airflow, Pipeline)
@@ -264,15 +322,38 @@ services:
     mem_limit: 256m
     restart: "no"
 
-  airflow:
+  airflow-init:
     image: apache/airflow:2.11.1-python3.11
     profiles: ["data"]
     <<: *env-common
-    command: standalone
+    entrypoint:
+      - /bin/bash
+      - -c
+      - |
+        airflow db migrate &&
+        (airflow users create --username admin --password "$${ANALYST_PASSWORD:-dev_analyst_pw}" --firstname Admin --lastname User --role Admin --email admin@vinuni.local || true)
     environment:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:-dev_airflow_pw}@postgres:5432/airflow
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    networks:
+      - core-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 1g
+    restart: "no"
+
+  airflow:
+    image: apache/airflow:2.11.1-python3.11
+    profiles: ["data"]
+    <<: *env-common
+    command: webserver
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:-dev_airflow_pw}@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
       AIRFLOW__WEBSERVER__SECRET_KEY: ${JWT_SECRET:-dev_airflow_secret_key}
       AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth
       PIPELINE_URL: http://pipeline:8000
@@ -286,6 +367,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
     mem_limit: 1800m
     healthcheck:
       test: ["CMD", "curl", "-sf", "http://localhost:8080/health"]
@@ -304,6 +387,7 @@ services:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:${AIRFLOW_DB_PASSWORD:-dev_airflow_pw}@postgres:5432/airflow
       AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
       PIPELINE_URL: http://pipeline:8000
       PIPELINE_TOKEN: ${PIPELINE_TOKEN:-dev_pipeline_token}
     volumes:
@@ -313,6 +397,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      airflow-init:
+        condition: service_completed_successfully
       airflow:
         condition: service_healthy
     mem_limit: 1800m
@@ -341,11 +427,14 @@ services:
       LITELLM_URL: http://litellm:4000
       LITELLM_API_KEY: ${LITELLM_MASTER_KEY:-dev_litellm_master_key}
       CONTRACTS_DIR: /app/contracts
+      KAFKA_TOPIC_PREFIX: vin
+      QDRANT_COLLECTION: docs
     ports:
       - "127.0.0.1:28116:8000"
     volumes:
       - ./data/contracts:/app/contracts:ro
       - ./data/seed:/app/seed:ro
+      - key_pipeline:/keys:ro
     networks:
       - core-net
       - obs-net
@@ -367,10 +456,15 @@ services:
   # ==========================================================================
   mcp-data:
     build:
-      context: ./services/mcp-data
+      context: .
+      dockerfile: services/track2/Dockerfile
     profiles: ["agents"]
     <<: *env-common
+    command: ["uvicorn", "day28.mcp_server:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
+      MCP_SERVER: mcp-data
+      PORT: "8000"
+      HOST_PORT: "28112"
       JWT_SECRET: ${JWT_SECRET:-dev_jwt_secret}
       POSTGRES_DSN: postgresql://agent_app:${APP_DB_PASSWORD:-dev_app_pw}@postgres:5432/capstone
       PIPELINE_URL: http://pipeline:8000
@@ -392,18 +486,28 @@ services:
 
   mcp-knowledge:
     build:
-      context: ./services/mcp-knowledge
+      context: .
+      dockerfile: services/track2/Dockerfile
     profiles: ["agents"]
     <<: *env-common
+    command: ["uvicorn", "day28.mcp_server:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
+      MCP_SERVER: mcp-knowledge
+      PORT: "8000"
+      HOST_PORT: "28113"
       JWT_SECRET: ${JWT_SECRET:-dev_jwt_secret}
       QDRANT_URL: http://qdrant:6333
       QDRANT_API_KEY: ${QDRANT_API_KEY:-dev_qdrant_api_key_change_me}
+      QDRANT_COLLECTION: docs
+      EMBED_QUERY_PREFIX: ""
       LITELLM_URL: http://litellm:4000
       LITELLM_API_KEY: ${LITELLM_MASTER_KEY:-dev_litellm_master_key}
+    volumes:
+      - key_knowledge:/keys:ro
     ports:
       - "127.0.0.1:28113:8000"
     networks:
+      - core-net
       - agents-net
       - obs-net
     depends_on:
@@ -417,10 +521,15 @@ services:
 
   mcp-actions:
     build:
-      context: ./services/mcp-actions
+      context: .
+      dockerfile: services/track2/Dockerfile
     profiles: ["agents"]
     <<: *env-common
+    command: ["uvicorn", "day28.mcp_server:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
+      MCP_SERVER: mcp-actions
+      PORT: "8000"
+      HOST_PORT: "28114"
       JWT_SECRET: ${JWT_SECRET:-dev_jwt_secret}
       POSTGRES_DSN: postgresql://agent_app:${APP_DB_PASSWORD:-dev_app_pw}@postgres:5432/capstone
     ports:
@@ -440,15 +549,19 @@ services:
 
   research-agent:
     build:
-      context: ./services/research-agent
+      context: .
+      dockerfile: services/track2/Dockerfile
     profiles: ["agents"]
     <<: *env-common
+    command: ["uvicorn", "day28.research:app", "--host", "0.0.0.0", "--port", "8000"]
     environment:
       JWT_SECRET: ${JWT_SECRET:-dev_jwt_secret}
       A2A_TOKEN: ${A2A_TOKEN:-dev_a2a_token}
       LITELLM_URL: http://litellm:4000
       LITELLM_API_KEY: ${LITELLM_RESEARCH_KEY:-${LITELLM_MASTER_KEY:-dev_litellm_master_key}}
       MCP_KNOWLEDGE_URL: http://mcp-knowledge:8000/mcp
+    volumes:
+      - key_research_agent:/keys:ro
     ports:
       - "127.0.0.1:28111:8000"
     networks:
@@ -504,9 +617,11 @@ services:
       VIEWER_PASSWORD: ${VIEWER_PASSWORD:-dev_viewer_pw}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-${ANALYST_PASSWORD:-dev_admin_pw}}
       LANGFUSE_HOST: http://langfuse-web:3000
-      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY:-lf-pk-day28}
-      LANGFUSE_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY:-lf-sk-day28}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY:-pk-lf-day28}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY:-sk-lf-day28}
       LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-4096}
+    volumes:
+      - key_agent_api:/keys:ro
     ports:
       - "127.0.0.1:28101:8000"
     networks:
@@ -595,8 +710,8 @@ services:
       LANGFUSE_INIT_ORG_NAME: VinUni Day28
       LANGFUSE_INIT_PROJECT_ID: day28-capstone
       LANGFUSE_INIT_PROJECT_NAME: Day28 Capstone
-      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY:-lf-pk-day28}
-      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY:-lf-sk-day28}
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_INIT_PROJECT_PUBLIC_KEY:-pk-lf-day28}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_INIT_PROJECT_SECRET_KEY:-sk-lf-day28}
       LANGFUSE_INIT_USER_EMAIL: admin@vinuni.local
       LANGFUSE_INIT_USER_PASSWORD: ${ANALYST_PASSWORD:-dev_analyst_pw}
     ports:
@@ -615,7 +730,7 @@ services:
         condition: service_healthy
     mem_limit: 2g
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/api/public/health"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/public/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 10s
       retries: 15
@@ -663,8 +778,10 @@ services:
     ports:
       - "127.0.0.1:28106:9090"
     volumes:
-      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
-      - ./observability/prometheus/slo.yaml:/etc/prometheus/slo.yaml:ro
+      - ./config/track2/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./config/track2/prometheus/slo.yaml:/etc/prometheus/slo.yaml:ro
+    secrets:
+      - qdrant_api_key
     networks:
       - obs-net
     mem_limit: 512m
@@ -687,7 +804,8 @@ services:
       - "127.0.0.1:28105:3000"
     volumes:
       - grafana_data:/var/lib/grafana
-      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/track2/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./config/track2/grafana/dashboards:/etc/grafana/dashboards:ro
     networks:
       - obs-net
     depends_on:

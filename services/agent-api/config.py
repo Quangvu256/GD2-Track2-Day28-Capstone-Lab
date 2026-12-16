@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -32,12 +33,16 @@ class Settings:
 
 def load_settings() -> Settings:
     analyst_pw = os.getenv("ANALYST_PASSWORD", "")
+    key_file = Path("/keys/agent-api")
+    litellm_agent_key = (
+        key_file.read_text(encoding="ascii").strip() if key_file.is_file() else ""
+    ) or os.getenv("LITELLM_AGENT_KEY", "")
     return Settings(
         jwt_secret=os.getenv("JWT_SECRET", ""),
         jwt_issuer=os.getenv("JWT_ISSUER", "vin-day28"),
         jwt_ttl_seconds=int(os.getenv("JWT_TTL_SECONDS", "3600")),
         litellm_url=os.getenv("LITELLM_URL", "http://litellm:4000").rstrip("/"),
-        litellm_agent_key=os.getenv("LITELLM_AGENT_KEY", ""),
+        litellm_agent_key=litellm_agent_key,
         agent_db_url=os.getenv("AGENT_DB_URL", ""),
         sandbox_url=os.getenv("SANDBOX_URL", "http://sandbox-runner:8000").rstrip("/"),
         sandbox_token=os.getenv("SANDBOX_TOKEN", ""),
