@@ -10,7 +10,7 @@ from typing import Any, Iterator
 _SECRET_PATTERNS = [
     (re.compile(r"(Bearer\s+)[A-Za-z0-9\-._~+/]+=*", re.IGNORECASE), r"\1[REDACTED]"),
     (re.compile(r"\bsk-[A-Za-z0-9_-]{8,}\b"), "[REDACTED_SK]"),
-    (re.compile(r"\blf-[ps]k-[A-Za-z0-9_-]{6,}\b"), "[REDACTED_LF]"),
+    (re.compile(r"\b(?:[ps]k-lf-|lf-[ps]k-)[A-Za-z0-9_-]{6,}\b"), "[REDACTED_LF]"),
     (
         re.compile(
             r"((?:password|secret|token|api_key|authorization)\s*[=:]\s*['\"]?)([^\s'\",;}{]+)",

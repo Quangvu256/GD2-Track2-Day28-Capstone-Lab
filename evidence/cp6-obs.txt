@@ -1,0 +1,7 @@
+=== CP6 OBSERVABILITY & SLO VERIFICATION ===
+prometheus_targets_up=10/10 jobs=['agent-api', 'litellm', 'mcp-actions', 'mcp-data', 'mcp-knowledge', 'pipeline', 'prometheus', 'qdrant', 'research-agent', 'sandbox-runner']
+prometheus_slo_rules=['day28:slo:chat_availability_1h', 'day28:slo:chat_latency_p95_5m', 'ChatAvailabilityLow', 'ChatLatencyHigh', 'PipelineStalled', 'PipelineErrors', 'ScrapeDown']
+grafana_health=200 dashboard_uid=day28-track2 panels_count=14
+langfuse_health=200 {"status": "OK", "version": "3.227.1"}
+pipeline_stopped_target_health=down
+pipeline_restarted_target_health=up

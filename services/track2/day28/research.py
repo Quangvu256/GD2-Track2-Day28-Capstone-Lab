@@ -27,20 +27,28 @@ for outcome in ("completed", "failed", "canceled"):
 async def search(question):
     jwt_token = issue("research-agent", "research", ttl=120)
     headers = {"Authorization": f"Bearer {jwt_token}"}
+    mcp_url = os.environ.get("MCP_KNOWLEDGE_URL") or os.environ["KNOWLEDGE_MCP_URL"]
     async with httpx.AsyncClient(headers=headers, timeout=60) as http:
-        async with streamable_http_client(os.environ["KNOWLEDGE_MCP_URL"], http_client=http) as streams:
+        async with streamable_http_client(mcp_url, http_client=http) as streams:
             async with ClientSession(streams[0], streams[1]) as session:
                 await session.initialize()
                 result = await session.call_tool("search_documents", {"query": question, "top_k": 4})
-                if result.isError or not result.structuredContent:
+                if result.isError:
                     raise RuntimeError("Document search failed")
-                return result.structuredContent["documents"]
+                if result.structuredContent:
+                    return result.structuredContent["documents"]
+                if result.content and getattr(result.content[0], "text", None):
+                    return json.loads(result.content[0].text)["documents"]
+                raise RuntimeError("Document search returned empty content")
 
 
 async def summarize(question, documents):
     if not documents:
         return "Không tìm thấy tài liệu liên quan trong phạm vi truy cập."
-    key = Path("/keys/research-agent").read_text(encoding="ascii").strip()
+    key_path = Path("/keys/research-agent")
+    key = key_path.read_text(encoding="ascii").strip() if key_path.is_file() else ""
+    if not key:
+        key = os.environ["LITELLM_API_KEY"]
     messages = [
         {
             "role": "system",

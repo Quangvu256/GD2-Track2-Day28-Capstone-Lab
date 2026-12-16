@@ -1,36 +1,57 @@
-# Capstone Day 28 · Trợ lý dữ liệu nội bộ (repo học viên)
+# Capstone Day 28 · Trợ lý dữ liệu nội bộ
 
-Nhóm 3–6 người dựng lại **toàn bộ** một nền tảng "trợ lý dữ liệu nội bộ" chạy bằng Docker Compose trên laptop, rồi nộp **link repo công khai** lên LMS.
+Nền tảng trợ lý dữ liệu nội bộ chạy bằng Docker Compose (22+ containers), tích hợp Postgres (CRM/ERP) -> Debezium CDC -> Kafka -> Lakehouse Delta (Bronze/Silver/Gold + Data Contract + OpenLineage) -> Qdrant (RAG lọc theo vai trò) -> LiteLLM Gateway -> 3 MCP Servers + Research Agent (A2A) + Sandbox Runner -> Agent API (LangGraph HITL + memory Postgres) + Prometheus/Grafana/Langfuse.
 
-> Repo này **không chứa code chạy được**. Chỉ có đặc tả, pseudo code, hướng dẫn, bộ test chấp nhận (mô tả) và rubric. Compose, Dockerfile, SQL, Python, YAML cấu hình: nhóm tự viết.
+## Thành viên nhóm
 
-## Bài toán
+| Họ tên | MSSV | GitHub | Vai chính | Vai phụ |
+|---|---|---|---|---|
+| Nguyễn Thị Thanh Bình | 2A202603497 | `@ThanhBinh101` | Data (Track 1: Postgres, Debezium, Kafka, Airflow, Delta, Contract, Lineage, Qdrant) | Kiểm thử dữ liệu |
+| Nguyễn Ngọc Vinh | 2A202603877 | `@cuakicuc4444` | Gateway/Tools & Observability (Track 2: LiteLLM, JWT/RBAC, 3 MCP, A2A, Prometheus, Grafana, Langfuse) | Review bảo mật |
+| Vũ Trọng Quang | 2A202603535 | `@Quangvu256` | Platform, Agent & Tích hợp/Báo cáo (Track 3: Compose, Makefile, Agent API, Sandbox, QA/Acceptance) | Demo E2E |
 
-Một nhà phân phối thiết bị văn phòng cần trợ lý trả lời bằng tiếng Việt về khách hàng, đơn hàng, hạn mức tín dụng và chính sách nội bộ; được phép đề xuất **nâng hạn mức** nhưng chỉ ghi vào ERP sau khi người có quyền duyệt. Mọi câu trả lời phải đi qua dữ liệu thật của hệ thống (CRM/ERP -> CDC -> lakehouse Gold), có phân quyền, có vết (trace) và đo được (metrics).
+## Chạy từ máy trống (<= 10 lệnh)
 
-## Hệ thống cần dựng (22 container, ~9 GiB RAM đo thực tế)
+Yêu cầu: Docker Desktop cấp **>= 12 GiB RAM (khuyến nghị 14–16 GiB), 6 CPU**, Python >= 3.11.
 
+```bash
+git clone https://github.com/Quangvu256/GD2-Track2-Day28-Capstone-Lab.git && cd GD2-Track2-Day28-Capstone-Lab
+bash scripts/init-env.sh                 # Hoặc trên Windows: powershell -ExecutionPolicy Bypass -File scripts/init-env.ps1
+cat <<'EOF' > .llm.env && chmod 600 .llm.env
+LLM_API_KEY=<YOUR_PROVIDER_KEY>
+LLM_MODEL=<PROVIDER_MODEL_ID>            # Ví dụ: openrouter/anthropic/claude-haiku-4.5 hoặc openai/gpt-4o-mini
+EOF
+make models                              # Tải model embedding 384d vào ./models/ (chỉ 1 lần)
+make up                                  # Dựng 4 profiles, chờ healthy, bootstrap CDC/Gold/Qdrant
+make test                                # Chạy bộ test chấp nhận 10 cases
+make verify                              # Kiểm tra bảo mật & các chặng CP0–CP7
+make status                              # Xem trạng thái các container
+make stop                                # Dừng hệ thống
 ```
-Postgres(CRM,ERP) --Debezium--> Kafka --> Bronze -> Silver -> [contract] -> Gold -> publish   (Delta trên MinIO, Airflow điều phối)
-Tài liệu chính sách --> embed (LiteLLM -> vLLM embedding) --> Qdrant (lọc theo vai trò)
-Agent API (FastAPI + LangChain/LangGraph, nhớ hội thoại trong Postgres, duyệt người trước khi ghi)
-   -> LiteLLM gateway (alias `llm` -> nhà cung cấp mô hình của nhóm: OpenRouter, OpenAI, Anthropic...) -> 3 MCP server (data / knowledge / actions) -> Postgres, Gold, Qdrant
-   -> sandbox-runner (chạy Python lạ, không mạng) ; research-agent (A2A)
-Prometheus + Grafana (SLO) ; Langfuse (+ClickHouse, Redis) trace
-```
+
+## Kiến trúc & Bảng cổng (`127.0.0.1`)
 
 ![Tổng quan kiến trúc](assets/diagrams/overview.png)
 
-## Đọc theo thứ tự
+| Service | Cổng host (`127.0.0.1`) | Mô tả |
+|---|---|---|
+| `agent-api` | `28101` | FastAPI + LangChain/LangGraph Agent API (`/chat`, `/chat/resume`, `/tools/call`) |
+| `airflow` | `28102` | Apache Airflow Web UI (`cdc_pipeline`, `docs_pipeline`) |
+| `minio` | `28103` (S3) / `28104` (Console) | Object storage (`lake`, `artifacts`, `langfuse`) |
+| `grafana` | `28105` | Grafana Dashboards (`day28` ≥ 12 panels) |
+| `prometheus` | `28106` | Prometheus metrics & SLO alerts (10/10 targets) |
+| `qdrant` | `28107` | Vector DB (`docs` collection, lọc `min_role`) |
+| `litellm` | `28108` | AI Gateway (`llm`, `embed`, `/mcp`, `/metrics/`) |
+| `langfuse-web` | `28109` | Langfuse tracing UI (`agent-chat` + LiteLLM OTel) |
+| `research-agent` | `28111` | A2A Research Agent (`/.well-known/agent-card.json`) |
+| `mcp-data` | `28112` | MCP Server đọc CRM/ERP/Gold/Lineage |
+| `mcp-knowledge` | `28113` | MCP Server tìm kiếm tài liệu Qdrant |
+| `mcp-actions` | `28114` | MCP Server tạo `credit_request` idempotent |
+| `connect` | `28115` | Debezium Kafka Connect REST API |
+| `pipeline` | `28116` | Lakehouse Pipeline API (Bronze/Silver/Contract/Gold/Publish/Docs) |
 
-1. [guides/00-SETUP-LAPTOP.md](guides/00-SETUP-LAPTOP.md) : máy, Docker, API key mô hình của nhóm, chia vai
-2. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/SERVICES.md](docs/SERVICES.md) : kiến trúc, danh sách service, cổng, phiên bản
-3. [docs/DATA-SPEC.md](docs/DATA-SPEC.md), [docs/API-SPEC.md](docs/API-SPEC.md) : dữ liệu và hợp đồng API
-4. [guides/PHASES.md](guides/PHASES.md) : 7 chặng với checkpoint tự kiểm
-5. [pseudocode/](pseudocode/) : thuật toán từng thành phần (không phải code để chép)
-6. [tests/ACCEPTANCE.md](tests/ACCEPTANCE.md) : 10 case chấp nhận + cách giảng viên chấm
-7. [RUBRIC.md](RUBRIC.md), [SUBMISSION.md](SUBMISSION.md), [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+## Tài liệu tham chiếu
 
-## Quy trình làm việc
-
-Một người tạo repo công khai của nhóm từ repo này (Use this template / fork), mời các bạn còn lại. Mỗi vai một nhánh, hợp nhất bằng Pull Request có review chéo (lịch sử commit là bằng chứng đóng góp). Điền [TEAM.md](TEAM.md). Không commit bí mật (`.env`, khóa mô hình): repo công khai, lộ khóa là bị trừ điểm nặng và khóa bị thu hồi.
+- [TEAM.md](TEAM.md) · [submission/REPORT.md](submission/REPORT.md)
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DATA-DECISIONS.md](docs/DATA-DECISIONS.md) · [docs/DEMO-SCRIPT.md](docs/DEMO-SCRIPT.md)
+- [docs/SERVICES.md](docs/SERVICES.md) · [docs/DATA-SPEC.md](docs/DATA-SPEC.md) · [docs/API-SPEC.md](docs/API-SPEC.md)

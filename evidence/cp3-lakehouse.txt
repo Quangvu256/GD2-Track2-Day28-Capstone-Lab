@@ -1,0 +1,9 @@
+=== CP3 LAKEHOUSE & CONTRACT VERIFICATION ===
+tables_initial={"tables": {"bronze/cdc": {"exists": true, "version": 3, "rows": 2502}, "silver/accounts": {"exists": true, "version": 2, "rows": 200}, "silver/orders": {"exists": true, "version": 2, "rows": 2000}, "silver/credit_requests": {"exists": true, "version": 2, "rows": 300}, "silver/documents": {"exists": true, "version": 0, "rows": 41}, "gold/account_facts": {"exists": true, "version": 2, "rows": 200}, "gold/region_summary": {"exists": true, "version": 2, "rows": 8}}}
+publication_before_422={"gold_version": 2, "published_at": "2026-12-16T16:55:57.840203+00:00", "cdc_delay_seconds": 9.573, "account_rows": 200, "region_rows": 8}
+lineage_events_count=5
+replay_bronze_2={"step": "bronze", "changed": false, "rows_ingested": 0, "quarantined": 0} rows_unchanged=True
+contract_422_status=422 detail={"detail": {"message": "Data contract violated", "failed": [{"name": "accounts_segment_credit_cap", "table": "accounts", "violations": 1}]}} gold_version_unchanged=2
+after_restore_publication={"gold_version": 3, "published_at": "2026-12-16T16:56:17.344703+00:00", "cdc_delay_seconds": 9.456, "account_rows": 200, "region_rows": 8}
+delete_propagation: before_delete=200 after_delete=404
+qdrant_docs_points_count=41

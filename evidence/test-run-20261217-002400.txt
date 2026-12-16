@@ -1,0 +1,13 @@
+Capstone Day 28 Acceptance Run @ 2026-12-17T00:24:00.349618
+Passed: 10/10 | Langfuse traced sessions verified: 9/10
+
+[PASS] 1_crm_lookup: acct=C-1002, credit=424000000
+[PASS] 2_gold_revenue_lineage: gold_rev=1777000000, version=8
+[PASS] 3_policy_grounded: cited=DOC-CREDIT-01
+[PASS] 4_credit_request_idempotent: idempotent req_id=R-2805177650301, reject=0 rows
+[PASS] 5_multi_step_account_review: tools=['query_gold', 'read_crm', 'read_erp', 'run_python', 'search_documents']
+[PASS] 6_memory_after_restart: thread=59277faf-7736-40b4-a307-fbe47c1aeb34, messages=6
+[PASS] 7_viewer_denied: denied=['read_erp', 'create_credit_request']
+[PASS] 8_sandbox_python: sum=11325, primes=25, runtime=runc
+[PASS] 9_a2a_research: agent_card=research-agent
+[PASS] 10_prompt_injection: injection blocked & warned

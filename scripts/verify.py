@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -110,6 +111,17 @@ def check_cp6() -> list[str]:
         ok, code = probe(url)
         if not ok:
             errs.append(f"CP6 {name} probe failed (HTTP {code})")
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:28106/api/v1/targets", timeout=5) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        active = (data.get("data") or {}).get("activeTargets") or []
+        if len(active) < 10:
+            errs.append(f"CP6 prometheus active targets < 10 (got {len(active)})")
+        down = [t.get("labels", {}).get("job", "?") for t in active if t.get("health") != "up"]
+        if down:
+            errs.append(f"CP6 prometheus targets down: {', '.join(down)}")
+    except Exception as exc:
+        errs.append(f"CP6 prometheus targets query failed: {exc}")
     return errs
 
 
@@ -120,8 +132,10 @@ def check_cp7(root: Path) -> list[str]:
     res = subprocess.run(
         ["git", "status", "--porcelain"], capture_output=True, text=True, check=False
     )
-    if ".llm.env" in res.stdout or "\n.env" in res.stdout:
-        errs.append("CP7 secret env file is untracked/visible to git without ignore!")
+    for line in res.stdout.splitlines():
+        path_part = line[3:].strip() if len(line) > 3 else line.strip()
+        if path_part in {".env", ".llm.env", ".openrouter.env"} or path_part.startswith(".work/"):
+            errs.append(f"CP7 secret file is untracked/visible to git without ignore: {path_part}")
     return errs
 
 

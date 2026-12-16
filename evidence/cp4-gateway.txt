@@ -1,0 +1,8 @@
+=== CP4 GATEWAY, MCP & A2A VERIFICATION ===
+a2a_agent_card=200 name=research-agent skills=['policy-research']
+a2a_post_no_token=401
+mcp-data_health=200 {'status': 'ok'}
+mcp-knowledge_health=200 {'status': 'ok'}
+mcp-actions_health=200 {'status': 'ok'}
+agent_api_viewer_read_erp=403
+mcp_data_direct_viewer_read_erp_status=200 isError=True

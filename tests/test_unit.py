@@ -52,6 +52,9 @@ class TestAgentAuthAndRBAC(unittest.TestCase):
     def test_normalize_tool_name(self) -> None:
         self.assertEqual(agent_auth.normalize_tool_name("mcp_data-read_crm"), "read_crm")
         self.assertEqual(agent_auth.normalize_tool_name("mcp-actions__create_credit_request"), "create_credit_request")
+        self.assertEqual(agent_auth.normalize_tool_name("data-read_crm"), "read_crm")
+        self.assertEqual(agent_auth.normalize_tool_name("knowledge-search_documents"), "search_documents")
+        self.assertEqual(agent_auth.normalize_tool_name("actions-create_credit_request"), "create_credit_request")
         self.assertEqual(agent_auth.normalize_tool_name("query_gold"), "query_gold")
 
     def test_credit_request_validation_and_idempotency(self) -> None:
@@ -93,7 +96,9 @@ class TestAgentAuthAndRBAC(unittest.TestCase):
 class TestTracingHelpers(unittest.TestCase):
     def test_redact_secrets_and_traceparent(self) -> None:
         fake_sk = "sk-" + "or-v1-1234567890abcdef"
-        raw = f"Authorization: Bearer abc.def.ghi {fake_sk} password=mysecretpass"
+        fake_lf_pk = "pk-" + "lf-1234567890abcdef"
+        fake_lf_sk = "sk-" + "lf-1234567890abcdef"
+        raw = f"Authorization: Bearer abc.def.ghi {fake_sk} {fake_lf_pk} {fake_lf_sk} password=mysecretpass"
         redacted = agent_tracing.redact_secrets(raw)
         self.assertNotIn("abc.def.ghi", redacted)
         self.assertNotIn("1234567890abcdef", redacted)
@@ -133,6 +138,24 @@ class TestSandboxHardening(unittest.TestCase):
 
         self.assertEqual(sb.detect_runtime(_FakeClient({"runc": {}, "runsc": {}})), "runsc")
         self.assertEqual(sb.detect_runtime(_FakeClient({"runc": {}})), "runc")
+
+
+class TestDataContractsYaml(unittest.TestCase):
+    def test_silver_contracts_structure_and_null_guards(self) -> None:
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML not installed in host Python")
+        contract_path = ROOT / "data" / "contracts" / "silver_contracts.yaml"
+        spec = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
+        checks = spec.get("checks") or []
+        self.assertGreaterEqual(len(checks), 20)
+        for chk in checks:
+            self.assertIn("name", chk)
+            self.assertIn("table", chk)
+            self.assertTrue(isinstance(chk.get("sql"), str) and "SELECT" in chk["sql"].upper())
+            if "NOT IN" in chk["sql"]:
+                self.assertIn("IS NULL", chk["sql"], f"{chk['name']} must guard NULL before NOT IN")
 
 
 if __name__ == "__main__":
