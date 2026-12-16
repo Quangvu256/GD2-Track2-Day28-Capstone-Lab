@@ -10,4 +10,5 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
-/models/
+models/
+evidence/*.tmp
