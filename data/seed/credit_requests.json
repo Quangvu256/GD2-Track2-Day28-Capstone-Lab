@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "R-1001",
+    "account_id": "C-1106",
+    "requested_vnd": 261000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "bacef44064326075412bb1b0",
+    "updated_at": "2026-01-14T07:00:00+00:00"
+  },
+  {
+    "id": "R-1002",
+    "account_id": "C-1005",
+    "requested_vnd": 138000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "9e28dcef09130979e237c703",
+    "updated_at": "2026-01-14T12:00:00+00:00"
+  },
+  {
+    "id": "R-1003",
+    "account_id": "C-1086",
+    "requested_vnd": 135000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "69ce9b281a61284f269d70b4",
+    "updated_at": "2026-02-04T18:00:00+00:00"
+  },
+  {
+    "id": "R-1004",
+    "account_id": "C-1166",
+    "requested_vnd": 215000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "278a8bc33eff7c5b9dbf744f",
+    "updated_at": "2026-01-20T03:00:00+00:00"
+  },
+  {
+    "id": "R-1005",
+    "account_id": "C-1036",
+    "requested_vnd": 286000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "83ef732d9b9711a4f5492970",
+    "updated_at": "2026-02-03T14:00:00+00:00"
+  },
+  {
+    "id": "R-1006",
+    "account_id": "C-1133",
+    "requested_vnd": 234000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "42c9d781f5c34c4a0f41149c",
+    "updated_at": "2026-01-30T14:00:00+00:00"
+  },
+  {
+    "id": "R-1007",
+    "account_id": "C-1041",
+    "requested_vnd": 146000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "9308dcec5444671efcd229c5",
+    "updated_at": "2026-02-03T09:00:00+00:00"
+  },
+  {
+    "id": "R-1008",
+    "account_id": "C-1097",
+    "requested_vnd": 26000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "b095c2084ce0d72f50b0bd1f",
+    "updated_at": "2026-01-24T06:00:00+00:00"
+  },
+  {
+    "id": "R-1009",
+    "account_id": "C-1098",
+    "requested_vnd": 251000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "66c37311357c90dda630dad9",
+    "updated_at": "2026-02-08T21:00:00+00:00"
+  },
+  {
+    "id": "R-1010",
+    "account_id": "C-1046",
+    "requested_vnd": 290000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "fdbb4da127c688dc7b264f1a",
+    "updated_at": "2026-01-27T13:00:00+00:00"
+  },
+  {
+    "id": "R-1011",
+    "account_id": "C-1097",
+    "requested_vnd": 207000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "7913d535849bc2679717608e",
+    "updated_at": "2026-01-07T23:00:00+00:00"
+  },
+  {
+    "id": "R-1012",
+    "account_id": "C-1141",
+    "requested_vnd": 282000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "3e814a1929de7333164ae365",
+    "updated_at": "2026-01-26T19:00:00+00:00"
+  },
+  {
+    "id": "R-1013",
+    "account_id": "C-1042",
+    "requested_vnd": 286000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "b3bebcc323ec501870b6a221",
+    "updated_at": "2026-01-14T18:00:00+00:00"
+  },
+  {
+    "id": "R-1014",
+    "account_id": "C-1199",
+    "requested_vnd": 248000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "b25ae2df4829f47f5bc963da",
+    "updated_at": "2026-01-12T16:00:00+00:00"
+  },
+  {
+    "id": "R-1015",
+    "account_id": "C-1024",
+    "requested_vnd": 210000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "2fd23b817afc67620788258d",
+    "updated_at": "2026-01-13T20:00:00+00:00"
+  },
+  {
+    "id": "R-1016",
+    "account_id": "C-1032",
+    "requested_vnd": 287000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "4eaa6cf0622034edd7d9cd6c",
+    "updated_at": "2026-01-04T13:00:00+00:00"
+  },
+  {
+    "id": "R-1017",
+    "account_id": "C-1006",
+    "requested_vnd": 274000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "8ec64ca0bb1e31a7603bfd79",
+    "updated_at": "2026-01-25T23:00:00+00:00"
+  },
+  {
+    "id": "R-1018",
+    "account_id": "C-1098",
+    "requested_vnd": 152000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "9022a73718c6a22215f5f3ab",
+    "updated_at": "2026-02-10T18:00:00+00:00"
+  },
+  {
+    "id": "R-1019",
+    "account_id": "C-1120",
+    "requested_vnd": 254000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "a176701d68616814808121da",
+    "updated_at": "2026-01-29T02:00:00+00:00"
+  },
+  {
+    "id": "R-1020",
+    "account_id": "C-1157",
+    "requested_vnd": 69000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "5555600d1b07fc80e7bb4ba1",
+    "updated_at": "2026-01-25T09:00:00+00:00"
+  },
+  {
+    "id": "R-1021",
+    "account_id": "C-1170",
+    "requested_vnd": 262000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "c5ae6d4342f4a247f27afd50",
+    "updated_at": "2026-01-16T15:00:00+00:00"
+  },
+  {
+    "id": "R-1022",
+    "account_id": "C-1033",
+    "requested_vnd": 265000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "a4bf08d59165c4562756d9b4",
+    "updated_at": "2026-01-12T05:00:00+00:00"
+  },
+  {
+    "id": "R-1023",
+    "account_id": "C-1193",
+    "requested_vnd": 151000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "dd6243d783fe2005cc143eee",
+    "updated_at": "2026-01-16T00:00:00+00:00"
+  },
+  {
+    "id": "R-1024",
+    "account_id": "C-1005",
+    "requested_vnd": 269000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "bef726c1d45a82003c378c74",
+    "updated_at": "2026-01-21T16:00:00+00:00"
+  },
+  {
+    "id": "R-1025",
+    "account_id": "C-1198",
+    "requested_vnd": 92000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "dfcccc37845c9fe51cc052fc",
+    "updated_at": "2026-01-25T21:00:00+00:00"
+  },
+  {
+    "id": "R-1026",
+    "account_id": "C-1186",
+    "requested_vnd": 138000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "e18eab146b9039b3387059c1",
+    "updated_at": "2026-01-13T03:00:00+00:00"
+  },
+  {
+    "id": "R-1027",
+    "account_id": "C-1111",
+    "requested_vnd": 38000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "2d1faad27716c587aab742b6",
+    "updated_at": "2026-02-09T21:00:00+00:00"
+  },
+  {
+    "id": "R-1028",
+    "account_id": "C-1037",
+    "requested_vnd": 46000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "a8461194f19fcb01e73ef9e2",
+    "updated_at": "2026-01-30T21:00:00+00:00"
+  },
+  {
+    "id": "R-1029",
+    "account_id": "C-1089",
+    "requested_vnd": 78000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "8a1183031037c6b5a8ae8b42",
+    "updated_at": "2026-01-08T22:00:00+00:00"
+  },
+  {
+    "id": "R-1030",
+    "account_id": "C-1089",
+    "requested_vnd": 153000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "f24bac835e6e4482a947490b",
+    "updated_at": "2026-01-10T10:00:00+00:00"
+  },
+  {
+    "id": "R-1031",
+    "account_id": "C-1071",
+    "requested_vnd": 130000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "c39065cb0626ae04d8f7e636",
+    "updated_at": "2026-01-17T10:00:00+00:00"
+  },
+  {
+    "id": "R-1032",
+    "account_id": "C-1082",
+    "requested_vnd": 84000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "3bab0bd660806f1f8a4263f1",
+    "updated_at": "2026-01-21T17:00:00+00:00"
+  },
+  {
+    "id": "R-1033",
+    "account_id": "C-1179",
+    "requested_vnd": 280000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "17251c9fb51402e8959e4ae2",
+    "updated_at": "2026-02-03T18:00:00+00:00"
+  },
+  {
+    "id": "R-1034",
+    "account_id": "C-1023",
+    "requested_vnd": 270000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "7e216cfce2bd9d3fbe7e56e0",
+    "updated_at": "2026-01-23T14:00:00+00:00"
+  },
+  {
+    "id": "R-1035",
+    "account_id": "C-1069",
+    "requested_vnd": 61000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "0ff83916a44de9b44be8f4cd",
+    "updated_at": "2026-01-20T10:00:00+00:00"
+  },
+  {
+    "id": "R-1036",
+    "account_id": "C-1003",
+    "requested_vnd": 93000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "efb05bd54508abe2cb19c794",
+    "updated_at": "2026-01-12T04:00:00+00:00"
+  },
+  {
+    "id": "R-1037",
+    "account_id": "C-1184",
+    "requested_vnd": 72000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "1ec5ab9b473ea20842b7f3d0",
+    "updated_at": "2026-02-09T23:00:00+00:00"
+  },
+  {
+    "id": "R-1038",
+    "account_id": "C-1130",
+    "requested_vnd": 86000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "87100fe02575f92f4605150b",
+    "updated_at": "2026-01-02T00:00:00+00:00"
+  },
+  {
+    "id": "R-1039",
+    "account_id": "C-1094",
+    "requested_vnd": 79000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "82d9a784a14bdcbd7a715017",
+    "updated_at": "2026-01-31T17:00:00+00:00"
+  },
+  {
+    "id": "R-1040",
+    "account_id": "C-1002",
+    "requested_vnd": 228000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "8e6554587699ba5be7397f2f",
+    "updated_at": "2026-01-13T14:00:00+00:00"
+  },
+  {
+    "id": "R-1041",
+    "account_id": "C-1111",
+    "requested_vnd": 209000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "9da914bec28be7aff197a077",
+    "updated_at": "2026-02-04T18:00:00+00:00"
+  },
+  {
+    "id": "R-1042",
+    "account_id": "C-1139",
+    "requested_vnd": 27000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "1da4e3b6e7703ddba7b74dc7",
+    "updated_at": "2026-02-10T19:00:00+00:00"
+  },
+  {
+    "id": "R-1043",
+    "account_id": "C-1140",
+    "requested_vnd": 73000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "2da1a53ace6c0f41da657f6f",
+    "updated_at": "2026-01-04T00:00:00+00:00"
+  },
+  {
+    "id": "R-1044",
+    "account_id": "C-1145",
+    "requested_vnd": 264000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "de6fb7d5090048bcd041c724",
+    "updated_at": "2026-01-21T04:00:00+00:00"
+  },
+  {
+    "id": "R-1045",
+    "account_id": "C-1051",
+    "requested_vnd": 293000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "f3dd44d5fa82e30252c57cb9",
+    "updated_at": "2026-01-22T07:00:00+00:00"
+  },
+  {
+    "id": "R-1046",
+    "account_id": "C-1144",
+    "requested_vnd": 45000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "aceb349ee2e318eb6cb0fcdd",
+    "updated_at": "2026-01-23T19:00:00+00:00"
+  },
+  {
+    "id": "R-1047",
+    "account_id": "C-1079",
+    "requested_vnd": 159000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "7d518946d72515a0b72da967",
+    "updated_at": "2026-01-18T04:00:00+00:00"
+  },
+  {
+    "id": "R-1048",
+    "account_id": "C-1043",
+    "requested_vnd": 115000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "5d111957e651a67e71f43de0",
+    "updated_at": "2026-01-27T03:00:00+00:00"
+  },
+  {
+    "id": "R-1049",
+    "account_id": "C-1091",
+    "requested_vnd": 294000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "4c3cf372e90751f81f6ee121",
+    "updated_at": "2026-01-13T17:00:00+00:00"
+  },
+  {
+    "id": "R-1050",
+    "account_id": "C-1024",
+    "requested_vnd": 247000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "fd38d1cc58cf9dc2de7c2621",
+    "updated_at": "2026-01-22T13:00:00+00:00"
+  },
+  {
+    "id": "R-1051",
+    "account_id": "C-1002",
+    "requested_vnd": 267000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "fcde9bc17fa2b18d53cbdae1",
+    "updated_at": "2026-01-05T22:00:00+00:00"
+  },
+  {
+    "id": "R-1052",
+    "account_id": "C-1126",
+    "requested_vnd": 225000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "4fadeead8265cb3cce30dc98",
+    "updated_at": "2026-02-02T14:00:00+00:00"
+  },
+  {
+    "id": "R-1053",
+    "account_id": "C-1118",
+    "requested_vnd": 266000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "84044ca4008e4f334a9d1655",
+    "updated_at": "2026-01-04T14:00:00+00:00"
+  },
+  {
+    "id": "R-1054",
+    "account_id": "C-1146",
+    "requested_vnd": 256000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "5bfc33025b0836394a4e693c",
+    "updated_at": "2026-01-31T19:00:00+00:00"
+  },
+  {
+    "id": "R-1055",
+    "account_id": "C-1191",
+    "requested_vnd": 189000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "de94a5826ff602431911bcb4",
+    "updated_at": "2026-01-30T01:00:00+00:00"
+  },
+  {
+    "id": "R-1056",
+    "account_id": "C-1152",
+    "requested_vnd": 116000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "94f00a2f73ac25af4e04396c",
+    "updated_at": "2026-01-10T09:00:00+00:00"
+  },
+  {
+    "id": "R-1057",
+    "account_id": "C-1150",
+    "requested_vnd": 106000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "9ed72a6c7c1e264af8f2e30d",
+    "updated_at": "2026-02-04T07:00:00+00:00"
+  },
+  {
+    "id": "R-1058",
+    "account_id": "C-1070",
+    "requested_vnd": 53000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "7104c396ad519d60f1e565f7",
+    "updated_at": "2026-01-27T23:00:00+00:00"
+  },
+  {
+    "id": "R-1059",
+    "account_id": "C-1156",
+    "requested_vnd": 239000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "3c7b1b5f814b4c3e6d184ad7",
+    "updated_at": "2026-01-04T19:00:00+00:00"
+  },
+  {
+    "id": "R-1060",
+    "account_id": "C-1096",
+    "requested_vnd": 29000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "b3c13cb6016d01978c2ea22f",
+    "updated_at": "2026-01-06T23:00:00+00:00"
+  },
+  {
+    "id": "R-1061",
+    "account_id": "C-1076",
+    "requested_vnd": 188000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "33b67bf1b9bf679f1a67ca27",
+    "updated_at": "2026-01-09T03:00:00+00:00"
+  },
+  {
+    "id": "R-1062",
+    "account_id": "C-1040",
+    "requested_vnd": 159000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "026dde6c82dbda3d6147745e",
+    "updated_at": "2026-01-16T23:00:00+00:00"
+  },
+  {
+    "id": "R-1063",
+    "account_id": "C-1134",
+    "requested_vnd": 213000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "51f9269126f263065c4d65b0",
+    "updated_at": "2026-01-04T11:00:00+00:00"
+  },
+  {
+    "id": "R-1064",
+    "account_id": "C-1200",
+    "requested_vnd": 184000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "92df0ca128acc050064272bc",
+    "updated_at": "2026-02-03T02:00:00+00:00"
+  },
+  {
+    "id": "R-1065",
+    "account_id": "C-1185",
+    "requested_vnd": 123000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "d34af09014ccde091fff70c6",
+    "updated_at": "2026-01-16T14:00:00+00:00"
+  },
+  {
+    "id": "R-1066",
+    "account_id": "C-1193",
+    "requested_vnd": 293000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "c9b9f6ae266c425057628388",
+    "updated_at": "2026-02-04T14:00:00+00:00"
+  },
+  {
+    "id": "R-1067",
+    "account_id": "C-1014",
+    "requested_vnd": 170000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "8fbd371a54d92e5dfed8b905",
+    "updated_at": "2026-01-25T11:00:00+00:00"
+  },
+  {
+    "id": "R-1068",
+    "account_id": "C-1007",
+    "requested_vnd": 187000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "d05756de7057c02a5085f240",
+    "updated_at": "2026-02-05T11:00:00+00:00"
+  },
+  {
+    "id": "R-1069",
+    "account_id": "C-1133",
+    "requested_vnd": 181000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "543518c4092765b1d6e3af60",
+    "updated_at": "2026-01-02T04:00:00+00:00"
+  },
+  {
+    "id": "R-1070",
+    "account_id": "C-1116",
+    "requested_vnd": 245000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "dfc11d249e0aea4c03c86f2d",
+    "updated_at": "2026-01-05T09:00:00+00:00"
+  },
+  {
+    "id": "R-1071",
+    "account_id": "C-1062",
+    "requested_vnd": 208000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "f09acfa7a1f01478c53d0e34",
+    "updated_at": "2026-01-14T06:00:00+00:00"
+  },
+  {
+    "id": "R-1072",
+    "account_id": "C-1104",
+    "requested_vnd": 225000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "dc92aabbfdd2fb0f1458ac56",
+    "updated_at": "2026-01-13T03:00:00+00:00"
+  },
+  {
+    "id": "R-1073",
+    "account_id": "C-1111",
+    "requested_vnd": 264000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "4f013fb6f1c770681ca2a431",
+    "updated_at": "2026-01-13T16:00:00+00:00"
+  },
+  {
+    "id": "R-1074",
+    "account_id": "C-1112",
+    "requested_vnd": 35000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "76eb64e9eedd3760f5146264",
+    "updated_at": "2026-01-03T16:00:00+00:00"
+  },
+  {
+    "id": "R-1075",
+    "account_id": "C-1137",
+    "requested_vnd": 115000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "b72976401b6dc2db70b3ae20",
+    "updated_at": "2026-01-20T21:00:00+00:00"
+  },
+  {
+    "id": "R-1076",
+    "account_id": "C-1118",
+    "requested_vnd": 228000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "8eb0af841e8d3d0e7c87f4ba",
+    "updated_at": "2026-02-03T07:00:00+00:00"
+  },
+  {
+    "id": "R-1077",
+    "account_id": "C-1012",
+    "requested_vnd": 238000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "f9beac55a3a76392f66ab452",
+    "updated_at": "2026-02-11T14:00:00+00:00"
+  },
+  {
+    "id": "R-1078",
+    "account_id": "C-1134",
+    "requested_vnd": 70000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "27d660b4aa6ab1a778bd8533",
+    "updated_at": "2026-01-03T02:00:00+00:00"
+  },
+  {
+    "id": "R-1079",
+    "account_id": "C-1074",
+    "requested_vnd": 73000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "ce4808dfffa653dad5a2ad09",
+    "updated_at": "2026-01-06T05:00:00+00:00"
+  },
+  {
+    "id": "R-1080",
+    "account_id": "C-1143",
+    "requested_vnd": 205000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "7605a84ba67d45f5c6698211",
+    "updated_at": "2026-01-27T01:00:00+00:00"
+  },
+  {
+    "id": "R-1081",
+    "account_id": "C-1016",
+    "requested_vnd": 52000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "d39bbe02455bfaa5128674bb",
+    "updated_at": "2026-01-11T06:00:00+00:00"
+  },
+  {
+    "id": "R-1082",
+    "account_id": "C-1165",
+    "requested_vnd": 272000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "49eb284eccfb6a9d0b9d2282",
+    "updated_at": "2026-01-19T06:00:00+00:00"
+  },
+  {
+    "id": "R-1083",
+    "account_id": "C-1178",
+    "requested_vnd": 260000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "386a1fac43040b1bba52ce19",
+    "updated_at": "2026-01-14T11:00:00+00:00"
+  },
+  {
+    "id": "R-1084",
+    "account_id": "C-1040",
+    "requested_vnd": 148000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "ad9e5863fda3e2b8c58dfc79",
+    "updated_at": "2026-01-23T07:00:00+00:00"
+  },
+  {
+    "id": "R-1085",
+    "account_id": "C-1023",
+    "requested_vnd": 201000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "6406984e906056fc14b3d923",
+    "updated_at": "2026-02-01T19:00:00+00:00"
+  },
+  {
+    "id": "R-1086",
+    "account_id": "C-1013",
+    "requested_vnd": 169000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "d9b91dc6515ab9e6b5621039",
+    "updated_at": "2026-02-07T09:00:00+00:00"
+  },
+  {
+    "id": "R-1087",
+    "account_id": "C-1198",
+    "requested_vnd": 125000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "eb225631a9d6d75c0496d00c",
+    "updated_at": "2026-01-21T20:00:00+00:00"
+  },
+  {
+    "id": "R-1088",
+    "account_id": "C-1045",
+    "requested_vnd": 196000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "0109cd776668fd606b601814",
+    "updated_at": "2026-01-28T21:00:00+00:00"
+  },
+  {
+    "id": "R-1089",
+    "account_id": "C-1045",
+    "requested_vnd": 130000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "cad904dac52f06f672acc846",
+    "updated_at": "2026-02-10T18:00:00+00:00"
+  },
+  {
+    "id": "R-1090",
+    "account_id": "C-1183",
+    "requested_vnd": 51000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "d941a38630fa44561df40075",
+    "updated_at": "2026-01-12T15:00:00+00:00"
+  },
+  {
+    "id": "R-1091",
+    "account_id": "C-1172",
+    "requested_vnd": 37000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "ae65089bb242b088fd8b41bd",
+    "updated_at": "2026-01-28T11:00:00+00:00"
+  },
+  {
+    "id": "R-1092",
+    "account_id": "C-1074",
+    "requested_vnd": 186000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "2a716f9460944eefdb06509a",
+    "updated_at": "2026-01-12T01:00:00+00:00"
+  },
+  {
+    "id": "R-1093",
+    "account_id": "C-1143",
+    "requested_vnd": 28000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "464c81514d99ee5140166faf",
+    "updated_at": "2026-01-24T03:00:00+00:00"
+  },
+  {
+    "id": "R-1094",
+    "account_id": "C-1146",
+    "requested_vnd": 212000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "af9b3ed45280140328149ce1",
+    "updated_at": "2026-02-08T16:00:00+00:00"
+  },
+  {
+    "id": "R-1095",
+    "account_id": "C-1023",
+    "requested_vnd": 187000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "7c6166dd377eb9cd6eb90772",
+    "updated_at": "2026-01-05T08:00:00+00:00"
+  },
+  {
+    "id": "R-1096",
+    "account_id": "C-1153",
+    "requested_vnd": 11000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "906b2aceb2ac69b6137dc65b",
+    "updated_at": "2026-01-03T18:00:00+00:00"
+  },
+  {
+    "id": "R-1097",
+    "account_id": "C-1130",
+    "requested_vnd": 113000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "4e7147286b8ac3c7a7144aca",
+    "updated_at": "2026-01-12T07:00:00+00:00"
+  },
+  {
+    "id": "R-1098",
+    "account_id": "C-1139",
+    "requested_vnd": 33000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "cf3bd79548f3bbd4b990cee2",
+    "updated_at": "2026-01-19T09:00:00+00:00"
+  },
+  {
+    "id": "R-1099",
+    "account_id": "C-1055",
+    "requested_vnd": 33000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "3586fd1cb7377607eaec2dd6",
+    "updated_at": "2026-01-27T11:00:00+00:00"
+  },
+  {
+    "id": "R-1100",
+    "account_id": "C-1134",
+    "requested_vnd": 259000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "a7dcfcace8e8e9f382cd7b61",
+    "updated_at": "2026-01-06T12:00:00+00:00"
+  },
+  {
+    "id": "R-1101",
+    "account_id": "C-1039",
+    "requested_vnd": 207000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "f5d2a879b126139cc9cdd5f4",
+    "updated_at": "2026-02-11T01:00:00+00:00"
+  },
+  {
+    "id": "R-1102",
+    "account_id": "C-1111",
+    "requested_vnd": 112000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "4c0b910d14a7c7c79824d5a5",
+    "updated_at": "2026-02-01T02:00:00+00:00"
+  },
+  {
+    "id": "R-1103",
+    "account_id": "C-1046",
+    "requested_vnd": 234000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "6702ae81e99e5fd9b949fdf1",
+    "updated_at": "2026-01-03T20:00:00+00:00"
+  },
+  {
+    "id": "R-1104",
+    "account_id": "C-1102",
+    "requested_vnd": 129000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "d61a8243d1a945bd005791f6",
+    "updated_at": "2026-01-25T06:00:00+00:00"
+  },
+  {
+    "id": "R-1105",
+    "account_id": "C-1171",
+    "requested_vnd": 69000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "e0d902544c748079f2f9a6d8",
+    "updated_at": "2026-02-05T19:00:00+00:00"
+  },
+  {
+    "id": "R-1106",
+    "account_id": "C-1070",
+    "requested_vnd": 233000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "97f5daa36b80314aa97d566f",
+    "updated_at": "2026-01-09T06:00:00+00:00"
+  },
+  {
+    "id": "R-1107",
+    "account_id": "C-1015",
+    "requested_vnd": 43000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "777e674e63cb438cb974e4df",
+    "updated_at": "2026-02-09T20:00:00+00:00"
+  },
+  {
+    "id": "R-1108",
+    "account_id": "C-1156",
+    "requested_vnd": 164000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "8918f3803aca257aed836044",
+    "updated_at": "2026-01-07T09:00:00+00:00"
+  },
+  {
+    "id": "R-1109",
+    "account_id": "C-1057",
+    "requested_vnd": 148000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "e0ba1c3a28a891821a288c15",
+    "updated_at": "2026-01-20T02:00:00+00:00"
+  },
+  {
+    "id": "R-1110",
+    "account_id": "C-1156",
+    "requested_vnd": 35000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "b66c26ceb82e1b13247b8e20",
+    "updated_at": "2026-01-05T09:00:00+00:00"
+  },
+  {
+    "id": "R-1111",
+    "account_id": "C-1143",
+    "requested_vnd": 60000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "81c58ff3a855d86c71b443c7",
+    "updated_at": "2026-01-25T04:00:00+00:00"
+  },
+  {
+    "id": "R-1112",
+    "account_id": "C-1106",
+    "requested_vnd": 74000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "28b9c7dac39ecb37ac736bee",
+    "updated_at": "2026-02-05T14:00:00+00:00"
+  },
+  {
+    "id": "R-1113",
+    "account_id": "C-1122",
+    "requested_vnd": 261000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "557c1ea873d307a9710545cd",
+    "updated_at": "2026-02-11T02:00:00+00:00"
+  },
+  {
+    "id": "R-1114",
+    "account_id": "C-1010",
+    "requested_vnd": 68000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "87acc0f2680b7eee7abf127d",
+    "updated_at": "2026-02-01T01:00:00+00:00"
+  },
+  {
+    "id": "R-1115",
+    "account_id": "C-1074",
+    "requested_vnd": 27000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "0c124feb638648b7e3d9bfa1",
+    "updated_at": "2026-01-10T03:00:00+00:00"
+  },
+  {
+    "id": "R-1116",
+    "account_id": "C-1005",
+    "requested_vnd": 107000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "ed1cc25efc6550c0b862a24c",
+    "updated_at": "2026-02-11T17:00:00+00:00"
+  },
+  {
+    "id": "R-1117",
+    "account_id": "C-1024",
+    "requested_vnd": 199000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "25e6f86c18c4d9107624620a",
+    "updated_at": "2026-01-12T01:00:00+00:00"
+  },
+  {
+    "id": "R-1118",
+    "account_id": "C-1092",
+    "requested_vnd": 142000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "a012415eb8fcdc2f7f566b47",
+    "updated_at": "2026-01-14T13:00:00+00:00"
+  },
+  {
+    "id": "R-1119",
+    "account_id": "C-1059",
+    "requested_vnd": 159000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "021b528775dd3e71bc6d96dd",
+    "updated_at": "2026-02-09T13:00:00+00:00"
+  },
+  {
+    "id": "R-1120",
+    "account_id": "C-1140",
+    "requested_vnd": 117000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "72ce6ea7b1b2c6e3df981067",
+    "updated_at": "2026-01-21T07:00:00+00:00"
+  },
+  {
+    "id": "R-1121",
+    "account_id": "C-1154",
+    "requested_vnd": 183000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "85c3c332df612e0bb7e80181",
+    "updated_at": "2026-01-07T18:00:00+00:00"
+  },
+  {
+    "id": "R-1122",
+    "account_id": "C-1050",
+    "requested_vnd": 273000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "f26842e59b2ec93a6cf5dc58",
+    "updated_at": "2026-02-03T15:00:00+00:00"
+  },
+  {
+    "id": "R-1123",
+    "account_id": "C-1072",
+    "requested_vnd": 78000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "916b58e08b2d8bba0bf370bf",
+    "updated_at": "2026-02-10T12:00:00+00:00"
+  },
+  {
+    "id": "R-1124",
+    "account_id": "C-1170",
+    "requested_vnd": 78000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "4f4e95561ac6df1e544d4104",
+    "updated_at": "2026-02-08T18:00:00+00:00"
+  },
+  {
+    "id": "R-1125",
+    "account_id": "C-1075",
+    "requested_vnd": 173000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "0ed9762f6386ebbbf168d595",
+    "updated_at": "2026-02-06T23:00:00+00:00"
+  },
+  {
+    "id": "R-1126",
+    "account_id": "C-1181",
+    "requested_vnd": 236000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "1b182d36d469b1dc887a314e",
+    "updated_at": "2026-02-04T07:00:00+00:00"
+  },
+  {
+    "id": "R-1127",
+    "account_id": "C-1114",
+    "requested_vnd": 44000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "d6fc52817a42449e31879cba",
+    "updated_at": "2026-01-04T15:00:00+00:00"
+  },
+  {
+    "id": "R-1128",
+    "account_id": "C-1120",
+    "requested_vnd": 192000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "9e7a19a49792181864414707",
+    "updated_at": "2026-01-12T06:00:00+00:00"
+  },
+  {
+    "id": "R-1129",
+    "account_id": "C-1125",
+    "requested_vnd": 274000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "77c5c708dbb418408605105c",
+    "updated_at": "2026-01-20T01:00:00+00:00"
+  },
+  {
+    "id": "R-1130",
+    "account_id": "C-1187",
+    "requested_vnd": 277000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "2194a84783bf4ce309a2c7c2",
+    "updated_at": "2026-02-02T12:00:00+00:00"
+  },
+  {
+    "id": "R-1131",
+    "account_id": "C-1129",
+    "requested_vnd": 261000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "2ec8df67dcecce2dd07869c8",
+    "updated_at": "2026-01-16T14:00:00+00:00"
+  },
+  {
+    "id": "R-1132",
+    "account_id": "C-1180",
+    "requested_vnd": 202000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "ec459958c8d933ecc631820c",
+    "updated_at": "2026-01-24T10:00:00+00:00"
+  },
+  {
+    "id": "R-1133",
+    "account_id": "C-1132",
+    "requested_vnd": 117000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "1350e88cafe6686440555ae3",
+    "updated_at": "2026-01-23T06:00:00+00:00"
+  },
+  {
+    "id": "R-1134",
+    "account_id": "C-1027",
+    "requested_vnd": 170000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "fa5ef19aa85cc0c8f77588b4",
+    "updated_at": "2026-01-09T08:00:00+00:00"
+  },
+  {
+    "id": "R-1135",
+    "account_id": "C-1149",
+    "requested_vnd": 31000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "590e430f6b3cf4727336fa86",
+    "updated_at": "2026-02-06T15:00:00+00:00"
+  },
+  {
+    "id": "R-1136",
+    "account_id": "C-1117",
+    "requested_vnd": 180000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "9fbbd4645d574140f0bc97ab",
+    "updated_at": "2026-02-04T09:00:00+00:00"
+  },
+  {
+    "id": "R-1137",
+    "account_id": "C-1115",
+    "requested_vnd": 237000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "c4cad057f981f187deff74d0",
+    "updated_at": "2026-02-02T01:00:00+00:00"
+  },
+  {
+    "id": "R-1138",
+    "account_id": "C-1153",
+    "requested_vnd": 155000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "bcbf89ffe801e4f75eb805aa",
+    "updated_at": "2026-01-08T05:00:00+00:00"
+  },
+  {
+    "id": "R-1139",
+    "account_id": "C-1058",
+    "requested_vnd": 72000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "8bf963788d1ab5e524715a38",
+    "updated_at": "2026-02-05T18:00:00+00:00"
+  },
+  {
+    "id": "R-1140",
+    "account_id": "C-1009",
+    "requested_vnd": 83000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "bc657b671abf31b8db97e8ce",
+    "updated_at": "2026-01-10T03:00:00+00:00"
+  },
+  {
+    "id": "R-1141",
+    "account_id": "C-1186",
+    "requested_vnd": 207000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "52ebceda8b676bf649819c05",
+    "updated_at": "2026-01-05T06:00:00+00:00"
+  },
+  {
+    "id": "R-1142",
+    "account_id": "C-1005",
+    "requested_vnd": 206000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "d7115d61084f934c437f9b39",
+    "updated_at": "2026-02-06T11:00:00+00:00"
+  },
+  {
+    "id": "R-1143",
+    "account_id": "C-1033",
+    "requested_vnd": 175000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "a77328e7e7a875297b1255e3",
+    "updated_at": "2026-02-09T11:00:00+00:00"
+  },
+  {
+    "id": "R-1144",
+    "account_id": "C-1064",
+    "requested_vnd": 44000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "96093b6b7537ee0803a28785",
+    "updated_at": "2026-01-09T04:00:00+00:00"
+  },
+  {
+    "id": "R-1145",
+    "account_id": "C-1086",
+    "requested_vnd": 191000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "6ccdeaf1de355304f0fcaed5",
+    "updated_at": "2026-01-04T02:00:00+00:00"
+  },
+  {
+    "id": "R-1146",
+    "account_id": "C-1140",
+    "requested_vnd": 147000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "da6be4fa1f73a8aef9aaca3b",
+    "updated_at": "2026-01-16T13:00:00+00:00"
+  },
+  {
+    "id": "R-1147",
+    "account_id": "C-1006",
+    "requested_vnd": 151000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "04e7cce320f18d7ad4a4df6b",
+    "updated_at": "2026-01-30T10:00:00+00:00"
+  },
+  {
+    "id": "R-1148",
+    "account_id": "C-1148",
+    "requested_vnd": 291000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "22e505145efbcfbdc0aaf19a",
+    "updated_at": "2026-02-05T02:00:00+00:00"
+  },
+  {
+    "id": "R-1149",
+    "account_id": "C-1129",
+    "requested_vnd": 146000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "0b9d59ddca2527c41d17fc72",
+    "updated_at": "2026-02-01T08:00:00+00:00"
+  },
+  {
+    "id": "R-1150",
+    "account_id": "C-1140",
+    "requested_vnd": 239000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "4b2e5ee5d5222429dd46cb93",
+    "updated_at": "2026-01-08T23:00:00+00:00"
+  },
+  {
+    "id": "R-1151",
+    "account_id": "C-1113",
+    "requested_vnd": 264000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "c2763d99ceb25e75d79af52b",
+    "updated_at": "2026-02-08T22:00:00+00:00"
+  },
+  {
+    "id": "R-1152",
+    "account_id": "C-1006",
+    "requested_vnd": 147000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "bc7188cbefc8bde8f6e53325",
+    "updated_at": "2026-01-22T19:00:00+00:00"
+  },
+  {
+    "id": "R-1153",
+    "account_id": "C-1078",
+    "requested_vnd": 34000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "85af74ba8d8c7f5a730b622a",
+    "updated_at": "2026-02-05T23:00:00+00:00"
+  },
+  {
+    "id": "R-1154",
+    "account_id": "C-1180",
+    "requested_vnd": 238000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "bed9dae9f00b5fb41e282bf3",
+    "updated_at": "2026-01-23T06:00:00+00:00"
+  },
+  {
+    "id": "R-1155",
+    "account_id": "C-1166",
+    "requested_vnd": 14000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "3abdc01f988cf31f41327b43",
+    "updated_at": "2026-01-03T16:00:00+00:00"
+  },
+  {
+    "id": "R-1156",
+    "account_id": "C-1051",
+    "requested_vnd": 69000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "bfc6db01c749a09071551aee",
+    "updated_at": "2026-02-11T11:00:00+00:00"
+  },
+  {
+    "id": "R-1157",
+    "account_id": "C-1079",
+    "requested_vnd": 96000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "3382a5d58408cb715027b46b",
+    "updated_at": "2026-01-07T12:00:00+00:00"
+  },
+  {
+    "id": "R-1158",
+    "account_id": "C-1132",
+    "requested_vnd": 214000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "a80de07c037351ea9acfa221",
+    "updated_at": "2026-01-21T12:00:00+00:00"
+  },
+  {
+    "id": "R-1159",
+    "account_id": "C-1123",
+    "requested_vnd": 84000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "313fbbbce073de2170ebca32",
+    "updated_at": "2026-01-24T02:00:00+00:00"
+  },
+  {
+    "id": "R-1160",
+    "account_id": "C-1174",
+    "requested_vnd": 102000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "75b86c5ebbd2a39c22115c34",
+    "updated_at": "2026-02-01T16:00:00+00:00"
+  },
+  {
+    "id": "R-1161",
+    "account_id": "C-1140",
+    "requested_vnd": 294000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "78725498e977650aaec1a295",
+    "updated_at": "2026-02-11T15:00:00+00:00"
+  },
+  {
+    "id": "R-1162",
+    "account_id": "C-1016",
+    "requested_vnd": 281000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "fd425f39d5fd78282fd8fb72",
+    "updated_at": "2026-02-03T05:00:00+00:00"
+  },
+  {
+    "id": "R-1163",
+    "account_id": "C-1110",
+    "requested_vnd": 119000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "e1e733196b5d672bebcf20d8",
+    "updated_at": "2026-01-11T15:00:00+00:00"
+  },
+  {
+    "id": "R-1164",
+    "account_id": "C-1190",
+    "requested_vnd": 185000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "6aba0ce9b37edc506bd842ba",
+    "updated_at": "2026-01-20T08:00:00+00:00"
+  },
+  {
+    "id": "R-1165",
+    "account_id": "C-1015",
+    "requested_vnd": 255000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "4b8786c554d569b487616ff7",
+    "updated_at": "2026-01-12T14:00:00+00:00"
+  },
+  {
+    "id": "R-1166",
+    "account_id": "C-1096",
+    "requested_vnd": 139000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "92613f50f98542f78b89e8e0",
+    "updated_at": "2026-01-05T13:00:00+00:00"
+  },
+  {
+    "id": "R-1167",
+    "account_id": "C-1169",
+    "requested_vnd": 17000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "dafa13c199056a79d587bbab",
+    "updated_at": "2026-01-14T21:00:00+00:00"
+  },
+  {
+    "id": "R-1168",
+    "account_id": "C-1044",
+    "requested_vnd": 134000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "3130ba3f2bfe9f3a24dff85a",
+    "updated_at": "2026-01-03T15:00:00+00:00"
+  },
+  {
+    "id": "R-1169",
+    "account_id": "C-1123",
+    "requested_vnd": 255000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "334c1b03bccac5ae698845a9",
+    "updated_at": "2026-02-09T02:00:00+00:00"
+  },
+  {
+    "id": "R-1170",
+    "account_id": "C-1200",
+    "requested_vnd": 198000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "82aedaef2f37657f94f999b4",
+    "updated_at": "2026-01-13T15:00:00+00:00"
+  },
+  {
+    "id": "R-1171",
+    "account_id": "C-1144",
+    "requested_vnd": 196000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "e91207812f60e733fb61db6d",
+    "updated_at": "2026-01-07T22:00:00+00:00"
+  },
+  {
+    "id": "R-1172",
+    "account_id": "C-1061",
+    "requested_vnd": 158000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "94d77a93f53e6da1d246e788",
+    "updated_at": "2026-01-04T20:00:00+00:00"
+  },
+  {
+    "id": "R-1173",
+    "account_id": "C-1137",
+    "requested_vnd": 62000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "4cbae240aa88d5b2e2f05e96",
+    "updated_at": "2026-02-07T21:00:00+00:00"
+  },
+  {
+    "id": "R-1174",
+    "account_id": "C-1107",
+    "requested_vnd": 22000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "16c2174f908a50d0463e0e93",
+    "updated_at": "2026-01-16T15:00:00+00:00"
+  },
+  {
+    "id": "R-1175",
+    "account_id": "C-1090",
+    "requested_vnd": 178000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "2bf8d9febbabaa13f13fcfc1",
+    "updated_at": "2026-02-01T04:00:00+00:00"
+  },
+  {
+    "id": "R-1176",
+    "account_id": "C-1091",
+    "requested_vnd": 102000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "a18daeb64f07b0cbcec061a2",
+    "updated_at": "2026-01-15T04:00:00+00:00"
+  },
+  {
+    "id": "R-1177",
+    "account_id": "C-1074",
+    "requested_vnd": 127000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "9a8bac11eab590a871f57345",
+    "updated_at": "2026-01-10T10:00:00+00:00"
+  },
+  {
+    "id": "R-1178",
+    "account_id": "C-1038",
+    "requested_vnd": 210000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "7df3a2fba98f3945fc2065c1",
+    "updated_at": "2026-02-02T14:00:00+00:00"
+  },
+  {
+    "id": "R-1179",
+    "account_id": "C-1079",
+    "requested_vnd": 141000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "e2b176172413e5443286c8f1",
+    "updated_at": "2026-02-05T23:00:00+00:00"
+  },
+  {
+    "id": "R-1180",
+    "account_id": "C-1098",
+    "requested_vnd": 71000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "fd90b6374f75dd26a86eca9e",
+    "updated_at": "2026-01-01T10:00:00+00:00"
+  },
+  {
+    "id": "R-1181",
+    "account_id": "C-1100",
+    "requested_vnd": 190000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "54d777862b5c364324218de3",
+    "updated_at": "2026-01-29T13:00:00+00:00"
+  },
+  {
+    "id": "R-1182",
+    "account_id": "C-1181",
+    "requested_vnd": 66000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "bf8cd3fe72ae0b2e575fe258",
+    "updated_at": "2026-02-08T03:00:00+00:00"
+  },
+  {
+    "id": "R-1183",
+    "account_id": "C-1008",
+    "requested_vnd": 224000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "625562d4fb8aaf800c0dfca8",
+    "updated_at": "2026-01-29T23:00:00+00:00"
+  },
+  {
+    "id": "R-1184",
+    "account_id": "C-1048",
+    "requested_vnd": 107000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "01c87265084a98dfe18bc2aa",
+    "updated_at": "2026-01-04T16:00:00+00:00"
+  },
+  {
+    "id": "R-1185",
+    "account_id": "C-1082",
+    "requested_vnd": 169000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "cfcedfc92666b0abb337134d",
+    "updated_at": "2026-02-09T03:00:00+00:00"
+  },
+  {
+    "id": "R-1186",
+    "account_id": "C-1010",
+    "requested_vnd": 250000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "f3f9bee438e7dd8f58898bda",
+    "updated_at": "2026-02-10T05:00:00+00:00"
+  },
+  {
+    "id": "R-1187",
+    "account_id": "C-1117",
+    "requested_vnd": 221000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "e3d31ee12ff39ed3c316c67f",
+    "updated_at": "2026-01-10T19:00:00+00:00"
+  },
+  {
+    "id": "R-1188",
+    "account_id": "C-1116",
+    "requested_vnd": 145000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "ce5af736da6da3c4759af931",
+    "updated_at": "2026-01-29T07:00:00+00:00"
+  },
+  {
+    "id": "R-1189",
+    "account_id": "C-1154",
+    "requested_vnd": 276000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "e1759b9ef2922ac4f68e5341",
+    "updated_at": "2026-01-27T01:00:00+00:00"
+  },
+  {
+    "id": "R-1190",
+    "account_id": "C-1165",
+    "requested_vnd": 96000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "5ffd68452c2dccccb5528486",
+    "updated_at": "2026-01-21T19:00:00+00:00"
+  },
+  {
+    "id": "R-1191",
+    "account_id": "C-1145",
+    "requested_vnd": 228000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "0ad0b0ce628bfb52d0d7132b",
+    "updated_at": "2026-01-31T07:00:00+00:00"
+  },
+  {
+    "id": "R-1192",
+    "account_id": "C-1092",
+    "requested_vnd": 94000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "3ac1467caac816f59389d085",
+    "updated_at": "2026-01-27T07:00:00+00:00"
+  },
+  {
+    "id": "R-1193",
+    "account_id": "C-1093",
+    "requested_vnd": 259000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "4f7dbbee892281c05dc06a58",
+    "updated_at": "2026-01-08T14:00:00+00:00"
+  },
+  {
+    "id": "R-1194",
+    "account_id": "C-1071",
+    "requested_vnd": 81000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "c2e81999e353b5f803a459d0",
+    "updated_at": "2026-01-26T05:00:00+00:00"
+  },
+  {
+    "id": "R-1195",
+    "account_id": "C-1080",
+    "requested_vnd": 221000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "a37ccc0466ed70be65acec78",
+    "updated_at": "2026-01-14T22:00:00+00:00"
+  },
+  {
+    "id": "R-1196",
+    "account_id": "C-1083",
+    "requested_vnd": 258000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "d6c3abb150d7df86e510d835",
+    "updated_at": "2026-01-08T03:00:00+00:00"
+  },
+  {
+    "id": "R-1197",
+    "account_id": "C-1055",
+    "requested_vnd": 137000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "b59536f032a5e1c50b5651b2",
+    "updated_at": "2026-01-14T07:00:00+00:00"
+  },
+  {
+    "id": "R-1198",
+    "account_id": "C-1140",
+    "requested_vnd": 191000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "4e2d3a739d70a46a77f58ba6",
+    "updated_at": "2026-01-11T10:00:00+00:00"
+  },
+  {
+    "id": "R-1199",
+    "account_id": "C-1047",
+    "requested_vnd": 297000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "d758b4bebd85be5d812b34c7",
+    "updated_at": "2026-02-10T00:00:00+00:00"
+  },
+  {
+    "id": "R-1200",
+    "account_id": "C-1090",
+    "requested_vnd": 74000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "6068ffdfc8d710e55a6920ba",
+    "updated_at": "2026-01-21T04:00:00+00:00"
+  },
+  {
+    "id": "R-1201",
+    "account_id": "C-1193",
+    "requested_vnd": 274000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "d75b66058a50cc2ef2e6124b",
+    "updated_at": "2026-01-07T13:00:00+00:00"
+  },
+  {
+    "id": "R-1202",
+    "account_id": "C-1063",
+    "requested_vnd": 165000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "5b1bae5b64e2ab16c78e69d1",
+    "updated_at": "2026-02-08T14:00:00+00:00"
+  },
+  {
+    "id": "R-1203",
+    "account_id": "C-1002",
+    "requested_vnd": 87000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "c3e31a2081abbcc3cd7082d3",
+    "updated_at": "2026-01-29T18:00:00+00:00"
+  },
+  {
+    "id": "R-1204",
+    "account_id": "C-1133",
+    "requested_vnd": 198000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "e364fb33b2a7f87e66a7c8a4",
+    "updated_at": "2026-01-17T12:00:00+00:00"
+  },
+  {
+    "id": "R-1205",
+    "account_id": "C-1116",
+    "requested_vnd": 240000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "b0b6ae688e98a2a53c16a130",
+    "updated_at": "2026-01-17T21:00:00+00:00"
+  },
+  {
+    "id": "R-1206",
+    "account_id": "C-1168",
+    "requested_vnd": 281000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "a296fe938dfcda1321f3629a",
+    "updated_at": "2026-01-18T15:00:00+00:00"
+  },
+  {
+    "id": "R-1207",
+    "account_id": "C-1195",
+    "requested_vnd": 88000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "7c619fc55ae345068239df57",
+    "updated_at": "2026-01-30T00:00:00+00:00"
+  },
+  {
+    "id": "R-1208",
+    "account_id": "C-1176",
+    "requested_vnd": 208000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "40164c4659dfe3dd5783b69e",
+    "updated_at": "2026-01-11T04:00:00+00:00"
+  },
+  {
+    "id": "R-1209",
+    "account_id": "C-1183",
+    "requested_vnd": 51000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "ce6bff8182a42da81acf4cb0",
+    "updated_at": "2026-01-22T14:00:00+00:00"
+  },
+  {
+    "id": "R-1210",
+    "account_id": "C-1164",
+    "requested_vnd": 169000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "405d144ceebfea9435631838",
+    "updated_at": "2026-01-12T04:00:00+00:00"
+  },
+  {
+    "id": "R-1211",
+    "account_id": "C-1075",
+    "requested_vnd": 252000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "00bc1e3e53df8731c144c38d",
+    "updated_at": "2026-01-16T09:00:00+00:00"
+  },
+  {
+    "id": "R-1212",
+    "account_id": "C-1073",
+    "requested_vnd": 44000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "420bc8024cbe76f8df028017",
+    "updated_at": "2026-01-18T12:00:00+00:00"
+  },
+  {
+    "id": "R-1213",
+    "account_id": "C-1149",
+    "requested_vnd": 112000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "d2fa7cf090def3612a2863e6",
+    "updated_at": "2026-01-16T07:00:00+00:00"
+  },
+  {
+    "id": "R-1214",
+    "account_id": "C-1069",
+    "requested_vnd": 278000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "250c0eccb3d159ed1005b751",
+    "updated_at": "2026-01-31T09:00:00+00:00"
+  },
+  {
+    "id": "R-1215",
+    "account_id": "C-1036",
+    "requested_vnd": 226000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "e5483f4875f2b5a2877aed94",
+    "updated_at": "2026-01-10T12:00:00+00:00"
+  },
+  {
+    "id": "R-1216",
+    "account_id": "C-1083",
+    "requested_vnd": 71000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "2b4608cf0bd8078655780410",
+    "updated_at": "2026-02-06T16:00:00+00:00"
+  },
+  {
+    "id": "R-1217",
+    "account_id": "C-1158",
+    "requested_vnd": 87000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "9c65de28b2712d97f9ad4c36",
+    "updated_at": "2026-01-21T00:00:00+00:00"
+  },
+  {
+    "id": "R-1218",
+    "account_id": "C-1161",
+    "requested_vnd": 122000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "17b6e74fb01690a2d0baa9fa",
+    "updated_at": "2026-02-01T08:00:00+00:00"
+  },
+  {
+    "id": "R-1219",
+    "account_id": "C-1108",
+    "requested_vnd": 145000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "bd0ad92b261039d19200cea3",
+    "updated_at": "2026-01-07T01:00:00+00:00"
+  },
+  {
+    "id": "R-1220",
+    "account_id": "C-1009",
+    "requested_vnd": 62000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "2bcc8f34920afd9669bdaed7",
+    "updated_at": "2026-01-16T14:00:00+00:00"
+  },
+  {
+    "id": "R-1221",
+    "account_id": "C-1058",
+    "requested_vnd": 193000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "8079a3c6656b0af9916e7d40",
+    "updated_at": "2026-01-22T04:00:00+00:00"
+  },
+  {
+    "id": "R-1222",
+    "account_id": "C-1010",
+    "requested_vnd": 208000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "4a7b06cc1a0a0d9fcfee0207",
+    "updated_at": "2026-01-13T22:00:00+00:00"
+  },
+  {
+    "id": "R-1223",
+    "account_id": "C-1037",
+    "requested_vnd": 272000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "2d4f57efbee2bd9069a5c347",
+    "updated_at": "2026-02-02T04:00:00+00:00"
+  },
+  {
+    "id": "R-1224",
+    "account_id": "C-1067",
+    "requested_vnd": 119000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "92bc58106f960524bc8ac7c1",
+    "updated_at": "2026-01-01T17:00:00+00:00"
+  },
+  {
+    "id": "R-1225",
+    "account_id": "C-1171",
+    "requested_vnd": 284000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "bf7b4deab8f0cfa814d22108",
+    "updated_at": "2026-01-23T07:00:00+00:00"
+  },
+  {
+    "id": "R-1226",
+    "account_id": "C-1158",
+    "requested_vnd": 276000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "a6f00cc3bb9e7937cd1e422e",
+    "updated_at": "2026-01-02T20:00:00+00:00"
+  },
+  {
+    "id": "R-1227",
+    "account_id": "C-1190",
+    "requested_vnd": 166000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "64c8727af65f265e926d8797",
+    "updated_at": "2026-01-05T02:00:00+00:00"
+  },
+  {
+    "id": "R-1228",
+    "account_id": "C-1094",
+    "requested_vnd": 31000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "48ff2576743149633cf32566",
+    "updated_at": "2026-01-20T17:00:00+00:00"
+  },
+  {
+    "id": "R-1229",
+    "account_id": "C-1152",
+    "requested_vnd": 269000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "cab67a845181c94948bbbec0",
+    "updated_at": "2026-01-17T12:00:00+00:00"
+  },
+  {
+    "id": "R-1230",
+    "account_id": "C-1012",
+    "requested_vnd": 32000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "00e9975c04db3a7d8d9af2d3",
+    "updated_at": "2026-01-13T19:00:00+00:00"
+  },
+  {
+    "id": "R-1231",
+    "account_id": "C-1084",
+    "requested_vnd": 64000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "a84a5f5e6049d333a3f741ee",
+    "updated_at": "2026-01-28T11:00:00+00:00"
+  },
+  {
+    "id": "R-1232",
+    "account_id": "C-1092",
+    "requested_vnd": 215000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "ca4bd547b65bc28c40769819",
+    "updated_at": "2026-01-10T20:00:00+00:00"
+  },
+  {
+    "id": "R-1233",
+    "account_id": "C-1054",
+    "requested_vnd": 280000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "d5ff94865779255aa459201d",
+    "updated_at": "2026-02-07T18:00:00+00:00"
+  },
+  {
+    "id": "R-1234",
+    "account_id": "C-1019",
+    "requested_vnd": 211000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "fb15fbb922e860c175a667df",
+    "updated_at": "2026-01-23T02:00:00+00:00"
+  },
+  {
+    "id": "R-1235",
+    "account_id": "C-1191",
+    "requested_vnd": 226000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "3f13f15724a3f833f17bf581",
+    "updated_at": "2026-01-25T00:00:00+00:00"
+  },
+  {
+    "id": "R-1236",
+    "account_id": "C-1093",
+    "requested_vnd": 152000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "f1675004dbf46b2b0c7b371e",
+    "updated_at": "2026-01-06T10:00:00+00:00"
+  },
+  {
+    "id": "R-1237",
+    "account_id": "C-1004",
+    "requested_vnd": 232000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "a586be75bb564f8cd909936b",
+    "updated_at": "2026-01-21T00:00:00+00:00"
+  },
+  {
+    "id": "R-1238",
+    "account_id": "C-1012",
+    "requested_vnd": 205000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "7b3849af9a6f36218d88b8b5",
+    "updated_at": "2026-01-25T03:00:00+00:00"
+  },
+  {
+    "id": "R-1239",
+    "account_id": "C-1158",
+    "requested_vnd": 71000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "0cb7a88d32137914c4bc1f58",
+    "updated_at": "2026-02-02T08:00:00+00:00"
+  },
+  {
+    "id": "R-1240",
+    "account_id": "C-1121",
+    "requested_vnd": 135000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "db92d816affa09198fa46560",
+    "updated_at": "2026-01-08T21:00:00+00:00"
+  },
+  {
+    "id": "R-1241",
+    "account_id": "C-1075",
+    "requested_vnd": 60000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "c6157899ae48290e7f1b1b8d",
+    "updated_at": "2026-01-18T17:00:00+00:00"
+  },
+  {
+    "id": "R-1242",
+    "account_id": "C-1010",
+    "requested_vnd": 207000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "437fb25c332602b387b346e2",
+    "updated_at": "2026-01-17T23:00:00+00:00"
+  },
+  {
+    "id": "R-1243",
+    "account_id": "C-1042",
+    "requested_vnd": 99000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "4d4705c6341d81d54e73fb20",
+    "updated_at": "2026-01-03T19:00:00+00:00"
+  },
+  {
+    "id": "R-1244",
+    "account_id": "C-1064",
+    "requested_vnd": 49000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "bab3291029aa7042f24b49ac",
+    "updated_at": "2026-01-01T11:00:00+00:00"
+  },
+  {
+    "id": "R-1245",
+    "account_id": "C-1184",
+    "requested_vnd": 221000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "448f8bca7303a10f8381e529",
+    "updated_at": "2026-01-16T15:00:00+00:00"
+  },
+  {
+    "id": "R-1246",
+    "account_id": "C-1015",
+    "requested_vnd": 66000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "985f7b796aec8ce7d904c923",
+    "updated_at": "2026-01-26T22:00:00+00:00"
+  },
+  {
+    "id": "R-1247",
+    "account_id": "C-1042",
+    "requested_vnd": 140000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "69ccb00f7e374148318f99a8",
+    "updated_at": "2026-02-02T23:00:00+00:00"
+  },
+  {
+    "id": "R-1248",
+    "account_id": "C-1103",
+    "requested_vnd": 234000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "d2bd7abcb6aee1fb6a809f52",
+    "updated_at": "2026-01-21T22:00:00+00:00"
+  },
+  {
+    "id": "R-1249",
+    "account_id": "C-1129",
+    "requested_vnd": 255000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "9c0668c3120d5b63421baaba",
+    "updated_at": "2026-02-10T04:00:00+00:00"
+  },
+  {
+    "id": "R-1250",
+    "account_id": "C-1107",
+    "requested_vnd": 126000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "8752c51dba1cfb6eb0474223",
+    "updated_at": "2026-01-21T03:00:00+00:00"
+  },
+  {
+    "id": "R-1251",
+    "account_id": "C-1138",
+    "requested_vnd": 86000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "feed1434cbf8e2b9796df885",
+    "updated_at": "2026-01-22T16:00:00+00:00"
+  },
+  {
+    "id": "R-1252",
+    "account_id": "C-1197",
+    "requested_vnd": 90000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "975a9e907366082feec54575",
+    "updated_at": "2026-01-20T19:00:00+00:00"
+  },
+  {
+    "id": "R-1253",
+    "account_id": "C-1170",
+    "requested_vnd": 75000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "b326e515793815c8f883153a",
+    "updated_at": "2026-01-05T04:00:00+00:00"
+  },
+  {
+    "id": "R-1254",
+    "account_id": "C-1009",
+    "requested_vnd": 208000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "48542ead79c2e4544a828011",
+    "updated_at": "2026-01-02T02:00:00+00:00"
+  },
+  {
+    "id": "R-1255",
+    "account_id": "C-1030",
+    "requested_vnd": 273000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "a9afc6b4a2f2c551c513ee1a",
+    "updated_at": "2026-02-03T05:00:00+00:00"
+  },
+  {
+    "id": "R-1256",
+    "account_id": "C-1199",
+    "requested_vnd": 36000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "ab5ba2fe0ff56cd16fb95f46",
+    "updated_at": "2026-01-18T18:00:00+00:00"
+  },
+  {
+    "id": "R-1257",
+    "account_id": "C-1133",
+    "requested_vnd": 213000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "fddfe69f6b5a775b04fd5f42",
+    "updated_at": "2026-02-09T17:00:00+00:00"
+  },
+  {
+    "id": "R-1258",
+    "account_id": "C-1145",
+    "requested_vnd": 139000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "c7f063968953af17e5860939",
+    "updated_at": "2026-01-25T21:00:00+00:00"
+  },
+  {
+    "id": "R-1259",
+    "account_id": "C-1146",
+    "requested_vnd": 207000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "e5ce4e5de0ce88cea32978b9",
+    "updated_at": "2026-01-13T23:00:00+00:00"
+  },
+  {
+    "id": "R-1260",
+    "account_id": "C-1187",
+    "requested_vnd": 127000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "cf11f9ec919a375f787f0b38",
+    "updated_at": "2026-01-26T07:00:00+00:00"
+  },
+  {
+    "id": "R-1261",
+    "account_id": "C-1058",
+    "requested_vnd": 171000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "87c33f7fd78ff9819a2140ed",
+    "updated_at": "2026-01-25T15:00:00+00:00"
+  },
+  {
+    "id": "R-1262",
+    "account_id": "C-1197",
+    "requested_vnd": 179000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "204afb55c93f4fbc2a70bd8e",
+    "updated_at": "2026-02-03T15:00:00+00:00"
+  },
+  {
+    "id": "R-1263",
+    "account_id": "C-1029",
+    "requested_vnd": 214000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "4497f64013f4c8085fabf567",
+    "updated_at": "2026-01-19T22:00:00+00:00"
+  },
+  {
+    "id": "R-1264",
+    "account_id": "C-1130",
+    "requested_vnd": 92000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "964081ae52715f33b3b27c11",
+    "updated_at": "2026-02-04T12:00:00+00:00"
+  },
+  {
+    "id": "R-1265",
+    "account_id": "C-1036",
+    "requested_vnd": 77000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "b0c537fb51a6810108b8bca0",
+    "updated_at": "2026-01-23T14:00:00+00:00"
+  },
+  {
+    "id": "R-1266",
+    "account_id": "C-1004",
+    "requested_vnd": 28000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "40f521872da3502ce44c58d6",
+    "updated_at": "2026-02-05T12:00:00+00:00"
+  },
+  {
+    "id": "R-1267",
+    "account_id": "C-1191",
+    "requested_vnd": 73000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "fa971b16233c19edd32d87a0",
+    "updated_at": "2026-02-06T10:00:00+00:00"
+  },
+  {
+    "id": "R-1268",
+    "account_id": "C-1123",
+    "requested_vnd": 44000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "7ffaff0e901324b712b6d2b8",
+    "updated_at": "2026-01-14T19:00:00+00:00"
+  },
+  {
+    "id": "R-1269",
+    "account_id": "C-1002",
+    "requested_vnd": 84000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "6049fb391d6c179d39a92e5e",
+    "updated_at": "2026-02-02T15:00:00+00:00"
+  },
+  {
+    "id": "R-1270",
+    "account_id": "C-1002",
+    "requested_vnd": 33000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "1321bf2537fc09c318a269e0",
+    "updated_at": "2026-02-05T13:00:00+00:00"
+  },
+  {
+    "id": "R-1271",
+    "account_id": "C-1106",
+    "requested_vnd": 18000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "3c10065c38ac0cccbc92a060",
+    "updated_at": "2026-01-22T13:00:00+00:00"
+  },
+  {
+    "id": "R-1272",
+    "account_id": "C-1177",
+    "requested_vnd": 206000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "677ea89df6c0477bcbac14a7",
+    "updated_at": "2026-01-12T14:00:00+00:00"
+  },
+  {
+    "id": "R-1273",
+    "account_id": "C-1124",
+    "requested_vnd": 193000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "approved",
+    "idempotency_key": "7bb292252a58987d9dc71fbe",
+    "updated_at": "2026-01-15T06:00:00+00:00"
+  },
+  {
+    "id": "R-1274",
+    "account_id": "C-1009",
+    "requested_vnd": 128000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "037c7b24b87058fc70d06458",
+    "updated_at": "2026-01-16T01:00:00+00:00"
+  },
+  {
+    "id": "R-1275",
+    "account_id": "C-1111",
+    "requested_vnd": 134000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "e49d066a32e992ec7c2168ab",
+    "updated_at": "2026-01-10T21:00:00+00:00"
+  },
+  {
+    "id": "R-1276",
+    "account_id": "C-1077",
+    "requested_vnd": 287000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "02f6131e821ed8309c855072",
+    "updated_at": "2026-02-07T19:00:00+00:00"
+  },
+  {
+    "id": "R-1277",
+    "account_id": "C-1081",
+    "requested_vnd": 143000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "30c4da47179006213c85f946",
+    "updated_at": "2026-01-23T11:00:00+00:00"
+  },
+  {
+    "id": "R-1278",
+    "account_id": "C-1118",
+    "requested_vnd": 14000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "f9af2ab426208b78b97fccc3",
+    "updated_at": "2026-02-01T23:00:00+00:00"
+  },
+  {
+    "id": "R-1279",
+    "account_id": "C-1094",
+    "requested_vnd": 40000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "4927f6b2de2e3cc72cce9246",
+    "updated_at": "2026-01-31T06:00:00+00:00"
+  },
+  {
+    "id": "R-1280",
+    "account_id": "C-1141",
+    "requested_vnd": 252000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "approved",
+    "idempotency_key": "66603349c247e490540963fe",
+    "updated_at": "2026-02-07T09:00:00+00:00"
+  },
+  {
+    "id": "R-1281",
+    "account_id": "C-1023",
+    "requested_vnd": 178000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "c97df1bb1b40727019bbcc5d",
+    "updated_at": "2026-02-02T16:00:00+00:00"
+  },
+  {
+    "id": "R-1282",
+    "account_id": "C-1172",
+    "requested_vnd": 172000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "28f63957099cb1819c9067f5",
+    "updated_at": "2026-01-12T14:00:00+00:00"
+  },
+  {
+    "id": "R-1283",
+    "account_id": "C-1041",
+    "requested_vnd": 191000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "6f4d20772fe620b0ebec50de",
+    "updated_at": "2026-02-04T07:00:00+00:00"
+  },
+  {
+    "id": "R-1284",
+    "account_id": "C-1119",
+    "requested_vnd": 160000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "rejected",
+    "idempotency_key": "e17e1a1a57f3fa3b3c5b921d",
+    "updated_at": "2026-01-21T23:00:00+00:00"
+  },
+  {
+    "id": "R-1285",
+    "account_id": "C-1102",
+    "requested_vnd": 225000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "rejected",
+    "idempotency_key": "2a46b78b7f4727c906f6b975",
+    "updated_at": "2026-01-20T12:00:00+00:00"
+  },
+  {
+    "id": "R-1286",
+    "account_id": "C-1095",
+    "requested_vnd": 246000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "169ae30c80bfa9b3cf9daf84",
+    "updated_at": "2026-02-01T08:00:00+00:00"
+  },
+  {
+    "id": "R-1287",
+    "account_id": "C-1098",
+    "requested_vnd": 222000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "submitted",
+    "idempotency_key": "605784ff28ad4c17306bd5af",
+    "updated_at": "2026-02-03T16:00:00+00:00"
+  },
+  {
+    "id": "R-1288",
+    "account_id": "C-1131",
+    "requested_vnd": 230000000,
+    "reason": "Tăng nhu cầu máy in và mực in cho chi nhánh mới",
+    "status": "submitted",
+    "idempotency_key": "1318f722596c8d91a67658d0",
+    "updated_at": "2026-01-18T15:00:00+00:00"
+  },
+  {
+    "id": "R-1289",
+    "account_id": "C-1002",
+    "requested_vnd": 201000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "ea9a2d02aba39ac0c94bf092",
+    "updated_at": "2026-01-31T16:00:00+00:00"
+  },
+  {
+    "id": "R-1290",
+    "account_id": "C-1167",
+    "requested_vnd": 111000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "7e14a19e182a76d4cf54cb92",
+    "updated_at": "2026-01-31T13:00:00+00:00"
+  },
+  {
+    "id": "R-1291",
+    "account_id": "C-1010",
+    "requested_vnd": 229000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "ec801eceb7e98f78ffafb621",
+    "updated_at": "2026-02-05T05:00:00+00:00"
+  },
+  {
+    "id": "R-1292",
+    "account_id": "C-1002",
+    "requested_vnd": 108000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "rejected",
+    "idempotency_key": "9b0fe15b5387cae5357294a9",
+    "updated_at": "2026-01-30T22:00:00+00:00"
+  },
+  {
+    "id": "R-1293",
+    "account_id": "C-1116",
+    "requested_vnd": 240000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "673ed672894125ca9cf47878",
+    "updated_at": "2026-01-06T19:00:00+00:00"
+  },
+  {
+    "id": "R-1294",
+    "account_id": "C-1060",
+    "requested_vnd": 286000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "9012960df42b7d46f3966b05",
+    "updated_at": "2026-01-13T16:00:00+00:00"
+  },
+  {
+    "id": "R-1295",
+    "account_id": "C-1196",
+    "requested_vnd": 149000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "submitted",
+    "idempotency_key": "a892c675b854c4b3ac8022b3",
+    "updated_at": "2026-01-05T21:00:00+00:00"
+  },
+  {
+    "id": "R-1296",
+    "account_id": "C-1007",
+    "requested_vnd": 90000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "approved",
+    "idempotency_key": "03432f07d3887ecd7ebca6ed",
+    "updated_at": "2026-02-10T06:00:00+00:00"
+  },
+  {
+    "id": "R-1297",
+    "account_id": "C-1109",
+    "requested_vnd": 189000000,
+    "reason": "Mở rộng đơn hàng thiết bị văn phòng quý mới",
+    "status": "rejected",
+    "idempotency_key": "168f1c46d93a3ea5f29e7e64",
+    "updated_at": "2026-01-28T05:00:00+00:00"
+  },
+  {
+    "id": "R-1298",
+    "account_id": "C-1198",
+    "requested_vnd": 230000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "87da9b0b87394c17584a1f74",
+    "updated_at": "2026-01-19T05:00:00+00:00"
+  },
+  {
+    "id": "R-1299",
+    "account_id": "C-1014",
+    "requested_vnd": 53000000,
+    "reason": "Hợp đồng cung ứng dài hạn với đối tác",
+    "status": "submitted",
+    "idempotency_key": "c9f5ec1bc8a53d5e38b74b4a",
+    "updated_at": "2026-01-04T04:00:00+00:00"
+  },
+  {
+    "id": "R-1300",
+    "account_id": "C-1016",
+    "requested_vnd": 291000000,
+    "reason": "Bổ sung hạn mức cho đơn hàng dự án",
+    "status": "approved",
+    "idempotency_key": "d95b565d898db250231dab37",
+    "updated_at": "2026-01-08T05:00:00+00:00"
+  }
+]
