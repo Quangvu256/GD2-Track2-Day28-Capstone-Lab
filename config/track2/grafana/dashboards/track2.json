@@ -1,0 +1,389 @@
+{
+  "uid": "day28-track2",
+  "title": "Day 28 · Track 2",
+  "schemaVersion": 41,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Trạng thái scrape",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up",
+          "legendFormat": "{{job}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Tỷ lệ chat thành công (1 giờ)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 0
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "day28:slo:chat_availability_1h"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Độ trễ p95 agent và LiteLLM",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "day28:slo:chat_latency_p95_5m",
+          "legendFormat": "Agent"
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(litellm_request_total_latency_metric_bucket[5m])))",
+          "legendFormat": "LiteLLM"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Chi phí LiteLLM (USD)",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(litellm_spend_metric_total) or sum(litellm_spend_metric)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Token đầu vào mỗi giây",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(litellm_input_tokens_metric_total[5m])) or sum(rate(litellm_input_tokens_metric[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Token đầu ra mỗi giây",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 16
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(litellm_output_tokens_metric_total[5m])) or sum(rate(litellm_output_tokens_metric[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Lượt gọi MCP theo công cụ",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 24
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (tool) (rate(day28_mcp_tool_calls_total[5m]))",
+          "legendFormat": "{{tool}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Từ chối theo công cụ và vai trò",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 24
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (tool, role) (rate(day28_agent_tool_denied_total[5m])) or sum by (tool, role) (rate(day28_mcp_tool_denied_total[5m]))",
+          "legendFormat": "{{tool}} · {{role}}"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Phiên bản Gold",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 32
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "day28_pipeline_gold_version"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Thời gian kể từ lần publish Gold",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 32
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - day28_pipeline_published_seconds"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Độ trễ CDC",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 40
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "day28_pipeline_cdc_delay_seconds"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Kết quả sandbox",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 40
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (outcome) (rate(day28_sandbox_runs_total[5m]))",
+          "legendFormat": "{{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Kết quả A2A",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 0,
+        "y": 48
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (outcome) (rate(day28_a2a_tasks_total[5m]))",
+          "legendFormat": "{{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Kết quả các bước pipeline",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "track2-prometheus"
+      },
+      "gridPos": {
+        "w": 12,
+        "h": 8,
+        "x": 12,
+        "y": 48
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (step, outcome) (rate(day28_pipeline_steps_total[5m]))",
+          "legendFormat": "{{step}} · {{outcome}}"
+        }
+      ]
+    }
+  ]
+}

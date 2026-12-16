@@ -1,0 +1,33 @@
+model_list:
+  - model_name: llm
+    litellm_params:
+      model: os.environ/LLM_MODEL
+      api_key: os.environ/LLM_API_KEY
+  - model_name: embed
+    litellm_params:
+      model: openai/embed
+      api_base: http://vllm-embedding:8000/v1
+      api_key: os.environ/EMBED_UPSTREAM_KEY
+      input_cost_per_token: 0
+      output_cost_per_token: 0
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/LITELLM_DATABASE_URL
+
+litellm_settings:
+  callbacks: ["prometheus", "langfuse_otel"]
+
+mcp_servers:
+  data:
+    url: http://mcp-data:28112/mcp
+    transport: http
+    extra_headers: ["authorization"]
+  knowledge:
+    url: http://mcp-knowledge:28113/mcp
+    transport: http
+    extra_headers: ["authorization"]
+  actions:
+    url: http://mcp-actions:28114/mcp
+    transport: http
+    extra_headers: ["authorization"]

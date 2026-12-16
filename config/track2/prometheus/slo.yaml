@@ -1,0 +1,41 @@
+groups:
+  - name: track2
+    rules:
+      - record: day28:slo:chat_availability_1h
+        expr: |
+          sum(increase(day28_agent_chats_total{outcome="ok"}[1h]))
+          / sum(increase(day28_agent_chats_total[1h]))
+      - record: day28:slo:chat_latency_p95_5m
+        expr: histogram_quantile(0.95, sum by (le) (rate(day28_agent_chat_seconds_bucket[5m])))
+      - alert: ChatAvailabilityLow
+        expr: |
+          day28:slo:chat_availability_1h < 0.99
+          and sum(increase(day28_agent_chats_total[1h])) >= 10
+        labels: {severity: warning}
+        annotations:
+          summary: "Tỷ lệ chat thành công dưới 99% trong 1 giờ"
+      - alert: ChatLatencyHigh
+        expr: |
+          day28:slo:chat_latency_p95_5m > 20
+          and sum(increase(day28_agent_chat_seconds_count[5m])) >= 5
+        labels: {severity: warning}
+        annotations:
+          summary: "Độ trễ p95 của chat vượt 20 giây"
+      - alert: PipelineStalled
+        expr: |
+          (sum(increase(day28_pipeline_steps_total{step="bronze",outcome="ok"}[15m]))
+          or vector(0)) == 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Không ghi nhận heartbeat bronze thành công trong 15 phút"
+      - alert: PipelineErrors
+        expr: sum by (step) (increase(day28_pipeline_steps_total{outcome=~"error|failed"}[10m])) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Pipeline có bước xử lý lỗi trong 10 phút qua"
+      - alert: ScrapeDown
+        expr: up == 0
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Prometheus không scrape được {{ $labels.job }}"
